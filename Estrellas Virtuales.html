@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galaxia Éter 2026 — Estrellas Virtuales</title>
+
+  <!--
+    SDK oficial de PayPal para Frontend:
+    Reemplaza TU_PAYPAL_CLIENT_ID por tu Client ID de PayPal Developer.
+    (Usa 'sb' o tu Client ID de Sandbox para pruebas, y tu Client ID Live para cobrar real).
+  -->
+    <!-- SANDBOX  -->
+  <!-- <script src="https://www.paypal.com/sdk/js?client-id=BAAbNP07wmFHxaPlp8L1Wo3ocGRfAU-cup-zlhXYeAU61HFlGhO5qByaDDVldo1W6cGgMGuLvTKDGi6siY&currency=USD&intent=capture"></script> -->
+  <!-- LIVE -->
+  <script src="https://www.paypal.com/sdk/js?client-id=BAAH1ZASueljDECqSbBsZQBa4w6Dws6t2sRr6PW52h2JBpJhRJFII2Awv6H3gpUISwUFmucMPn_3s9PClc&currency=USD&intent=capture"></script>
+
+  <style>
+    :root {
+      --bg-deep: #050814;
+      --bg-mid: #0c142a;
+      --panel: rgba(11, 17, 34, 0.86);
+      --panel-solid: #0d1429;
+      --line: rgba(255, 255, 255, 0.14);
+      --line-gold: rgba(245, 198, 93, 0.42);
+      --text: #f8fafc;
+      --muted: #9aa7c7;
+      --gold: #f5c65d;
+      --gold-2: #e09f24;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 22% 24%, rgba(56, 189, 248, 0.11), transparent 42%),
+        radial-gradient(circle at 76% 62%, rgba(168, 85, 247, 0.12), transparent 45%),
+        radial-gradient(circle at 50% 45%, #132042 0%, var(--bg-mid) 45%, var(--bg-deep) 100%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    #sky {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #sky.dragging { cursor: grabbing; }
+
+    .topbar {
+      position: fixed;
+      top: 16px;
+      left: 18px;
+      right: 18px;
+      z-index: 20;
+      display: grid;
+      grid-template-columns: auto minmax(180px, 440px) auto;
+      align-items: center;
+      gap: 14px;
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .topbar > * { pointer-events: auto; }
+
+    .brand-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+      padding: 10px 16px;
+      border-radius: 16px;
+    }
+
+    .brand-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .brand-count {
+      margin-top: 3px;
+      font-size: 0.78rem;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+    }
+
+    .count-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
+    }
+
+    .search-box {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 16px 0 38px;
+      border-radius: 13px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      backdrop-filter: blur(14px);
+      color: var(--text);
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .search-input::placeholder { color: var(--muted); }
+    .search-input:focus { border-color: var(--line-gold); }
+
+    .search-ico {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 0.88rem;
+      pointer-events: none;
+    }
+
+    .search-dd {
+      position: absolute;
+      top: 48px;
+      left: 0;
+      right: 0;
+      background: var(--panel-solid);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      max-height: 250px;
+      overflow-y: auto;
+      display: none;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .search-dd.open { display: block; }
+
+    .search-row {
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-size: 0.84rem;
+    }
+
+    .search-row:last-child { border-bottom: none; }
+    .search-row:hover { background: rgba(255, 255, 255, 0.06); }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      backdrop-filter: blur(14px);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    select.ctrl-select {
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      backdrop-filter: blur(14px);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+
+    select.ctrl-select option { background: var(--panel-solid); }
+
+    .bottom-dock {
+      position: fixed;
+      left: 50%;
+      bottom: 44px;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: min(92vw, 620px);
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .bottom-dock > * { pointer-events: auto; }
+
+    .helper-pill {
+      background: rgba(9, 14, 28, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+      color: #d7e0f4;
+      font-size: 0.78rem;
+      padding: 7px 16px;
+      border-radius: 999px;
+      text-align: center;
+    }
+
+    .gold-cta {
+      border: none;
+      border-radius: 999px;
+      padding: 15px 30px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0b0f1c;
+      background: linear-gradient(135deg, #fbe291 0%, var(--gold) 55%, var(--gold-2) 100%);
+      box-shadow: 0 10px 30px rgba(245, 198, 93, 0.34);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .gold-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(245, 198, 93, 0.45);
+    }
+
+    .sub-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .ghost-link {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    .ghost-link:hover {
+      color: var(--text);
+      text-decoration: underline;
+    }
+
+    .bottom-bar {
+      position: fixed;
+      left: 18px;
+      right: 18px;
+      bottom: 12px;
+      z-index: 15;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .bottom-bar > * { pointer-events: auto; }
+
+    .exit-rain {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 30;
+      display: none;
+    }
+
+    body.rain-only .topbar,
+    body.rain-only .bottom-dock,
+    body.rain-only .bottom-bar {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+    }
+
+    body.rain-only .exit-rain { display: inline-flex; }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 15, 0.74);
+      backdrop-filter: blur(8px);
+      z-index: 40;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-bg.open { display: flex; }
+
+    .modal-card {
+      width: min(520px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #0d1429;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-top h2 { font-size: 1.12rem; }
+
+    .x-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: #c8d3ec;
+      margin-bottom: 5px;
+    }
+
+    .field input[type="text"],
+    .field input[type="date"],
+    .field textarea {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      padding: 9px 12px;
+      font-size: 0.88rem;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .cols-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .mini-stage {
+      height: 140px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: radial-gradient(circle at 50% 50%, #17274e 0%, #070b17 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .date-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .d-chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+      color: #d7e0f4;
+      font-size: 0.74rem;
+      cursor: pointer;
+    }
+
+    .paypal-zone {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .paypal-status {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .detail-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 14px;
+    }
+
+    .detail-quote {
+      margin: 10px 0;
+      line-height: 1.5;
+      font-size: 0.98rem;
+    }
+
+    .detail-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sec-btn {
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    @media (max-width: 820px) {
+      .topbar { grid-template-columns: 1fr auto; }
+      .search-box { grid-column: 1 / -1; order: 3; }
+      .cols-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="sky"></canvas>
+
+  <header class="topbar">
+    <div class="brand-card">
+      <svg width="24" height="24" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M24 3 L27.6 20.4 L45 24 L27.6 27.6 L24 45 L20.4 27.6 L3 24 L20.4 20.4 Z" fill="#f7d57e" />
+        <circle cx="24" cy="24" r="4.5" fill="#fffdf5" />
+      </svg>
+      <div>
+        <div class="brand-name">Galaxia Éter 2026</div>
+        <div class="brand-count">
+          <span class="count-dot"></span>
+          <span id="counter-txt">Cargando estrellas…</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="search-box">
+      <span class="search-ico">🔍</span>
+      <input
+        id="search-input"
+        class="search-input"
+        type="text"
+        placeholder="Buscar Estrella #1, #100.000, De o Para..."
+        autocomplete="off"
+      />
+      <div class="search-dd" id="search-dd"></div>
+    </div>
+
+    <div class="top-controls">
+      <button class="ctrl-btn" id="center-view">+ Centrar</button>
+      <select class="ctrl-select" id="lang-sel" aria-label="Idioma">
+        <option value="es">ES</option>
+        <option value="en">EN</option>
+        <option value="pt">PT</option>
+      </select>
+      <button class="ctrl-btn" id="rain-toggle">🌙 Lluvia Nocturna</button>
+    </div>
+  </header>
+
+  <main class="bottom-dock">
+    <div class="helper-pill" id="helper-txt">
+      Arrastra para explorar la Galaxia Éter · Toca una estrella fugaz para leer su promesa
+    </div>
+
+    <button class="gold-cta" id="open-forge">
+      <span>✦</span>
+      <span id="cta-txt">Encender mi Estrella ($1 USD)</span>
+    </button>
+
+    <div class="sub-meta">
+      <span>Estrellas Virtuales</span>
+      <span>·</span>
+      <span>PayPal · Sandbox (pruebas)</span>
+      <span>·</span>
+      <button class="ghost-link" id="terms-btn">Términos y Soporte</button>
+    </div>
+  </main>
+
+  <footer class="bottom-bar">
+    <button class="ghost-link" id="report-btn">Denunciar contenido inapropiado</button>
+    <span id="status-note" style="font-size:0.76rem;color:var(--gold);"></span>
+  </footer>
+
+  <button class="ctrl-btn exit-rain" id="exit-rain">☀ Salir de Lluvia Nocturna</button>
+
+  <!-- Modal Forjar Estrella + Pago PayPal Frontend -->
+  <div class="modal-bg" id="forge-modal">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h2>Encender Estrella · Galaxia Éter 2026</h2>
+        <button class="x-btn" data-close="forge-modal">✕</button>
+      </div>
+
+      <div class="mini-stage">
+        <canvas id="mini-canvas" width="220" height="135"></canvas>
+      </div>
+
+      <div class="cols-2">
+        <div class="field">
+          <label>Puntas <span id="v-pts">8</span></label>
+          <input type="range" id="r-pts" min="4" max="12" value="8" />
+        </div>
+        <div class="field">
+          <label>Velocidad <span id="v-spd">1.2</span></label>
+          <input type="range" id="r-spd" min="0.4" max="3.0" step="0.1" value="1.2" />
+        </div>
+      </div>
+
+      <div class="cols-2">
+        <div class="field">
+          <label>Anillo orbital</label>
+          <select id="s-ring" class="ctrl-select" style="width:100%;">
+            <option value="single">Anillo sutil</option>
+            <option value="double">Doble órbita</option>
+            <option value="none">Sin anillo</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Color de luz</label>
+          <input type="color" id="c-col" value="#ffd166" style="width:100%;height:36px;border:none;background:none;cursor:pointer;" />
+        </div>
+      </div>
+
+      <div class="cols-2">
+        <div class="field">
+          <label>De</label>
+          <input type="text" id="f-from" placeholder="Tu nombre" />
+        </div>
+        <div class="field">
+          <label>Para</label>
+          <input type="text" id="f-to" placeholder="Destinatario o 2027" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Promesa al cerrar el 2026 *</label>
+        <textarea id="f-promise" maxlength="1000" rows="2" placeholder="Escribe tu promesa..."></textarea>
+      </div>
+
+      <div class="field">
+        <label>Fecha de recordatorio</label>
+        <input type="date" id="f-date" />
+        <div class="date-chips">
+          <button type="button" class="d-chip" data-add="90">+3 meses</button>
+          <button type="button" class="d-chip" data-add="180">+6 meses</button>
+          <button type="button" class="d-chip" data-add="365">+1 año</button>
+        </div>
+      </div>
+
+      <!-- Zona de conexión con PayPal en Frontend -->
+      <div class="paypal-zone">
+        <div class="paypal-status" id="paypal-status">
+          Modo de pruebas Sandbox: completa tu promesa y simula un pago de $1.00 USD.
+        </div>
+        <div id="paypal-button-container"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Detalle -->
+  <div class="modal-bg" id="detail-modal">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h2 id="d-title">Estrella #1</h2>
+        <button class="x-btn" data-close="detail-modal">✕</button>
+      </div>
+      <div class="detail-box">
+        <div class="detail-sub" id="d-people"></div>
+        <p class="detail-quote" id="d-promise"></p>
+        <div class="detail-sub" id="d-date"></div>
+      </div>
+      <div class="btn-row">
+        <button class="sec-btn" id="d-light-btn">✨ Enviar Luz (<span id="d-likes">0</span>)</button>
+        <button class="sec-btn" id="d-copy-btn">🔗 Copiar enlace</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Info -->
+  <div class="modal-bg" id="info-modal">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h2 id="info-title">Términos y Soporte</h2>
+        <button class="x-btn" data-close="info-modal">✕</button>
+      </div>
+      <p class="detail-quote" id="info-text" style="font-size:0.9rem;color:#cbd5e1;"></p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    window.GALAXIA_SUPABASE_URL = "https://svrzovzegkaeymsgzcot.supabase.co";
+    window.GALAXIA_SUPABASE_ANON_KEY = "sb_publishable_S3afGdyA3i1wPRQowI6Zqw_NDHpnPbb";
+  </script>
+  <script>
+    const SUPABASE_URL = window.GALAXIA_SUPABASE_URL;
+    const SUPABASE_ANON_KEY = window.GALAXIA_SUPABASE_ANON_KEY;
+    const supabaseClient = window.supabase?.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
+    const CAP = 1_000_000;
+
+    const PALETTE = ["#ffd166", "#7dd3fc", "#f472b6", "#c084fc", "#34d399", "#fb923c", "#ffffff"];
+
+
+    function makeStar(obj, i) {
+      return {
+        number: obj.number || i + 1,
+        from: obj.from || "Anónimo",
+        to: obj.to || "Alguien especial",
+        promise: obj.promise || "",
+        reminder: obj.reminder || "",
+        points: Number(obj.points) || 8,
+        speed: Number(obj.speed) || 1.2,
+        ring: obj.ring || (i % 2 === 0 ? "double" : "single"),
+        color: obj.color || PALETTE[i % PALETTE.length],
+        paypalTxnId: obj.paypalTxnId || "",
+        likes: Number(obj.likes) || 0,
+        wx: (Math.random() - 0.5) * 1400,
+        wy: (Math.random() - 0.5) * 820,
+        rot: Math.random() * Math.PI * 2,
+        orbitTilt: (Math.random() - 0.5) * 1.1
+      };
+    }
+
+    // Supabase es la única fuente de estrellas de la galaxia.
+    let stars = [];
+    let starsLoadState = "loading";
+
+    let lang = "es";
+    let panX = 0;
+    let panY = 0;
+    let dragging = false;
+    let lastX = 0;
+    let lastY = 0;
+    let moveAcc = 0;
+    let currentStar = null;
+
+    const canvas = document.getElementById("sky");
+    const ctx = canvas.getContext("2d");
+
+    const starfield = Array.from({ length: 160 }, () => ({
+      x: (Math.random() - 0.5) * 2200,
+      y: (Math.random() - 0.5) * 1400,
+      r: Math.random() * 1.4 + 0.35,
+      a: Math.random() * 0.55 + 0.15
+    }));
+
+    function fitCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", fitCanvas);
+    fitCanvas();
+
+    function fmt(n) {
+      return Number(n).toLocaleString("es-ES");
+    }
+
+    function persist() {
+
+      const label = lang === "en" ? "Stars" : lang === "pt" ? "Estrelas" : "Estrellas";
+      document.getElementById("counter-txt").textContent = starsLoadState === "loading" ? "Cargando estrellas…" : starsLoadState === "error" ? "Error al cargar estrellas" : `${fmt(stars.length)} / ${fmt(CAP)} ${label}`;
+    }
+    persist();
+
+    function notify(msg) {
+      const el = document.getElementById("status-note");
+      el.textContent = msg;
+      clearTimeout(notify._t);
+      notify._t = setTimeout(() => { el.textContent = ""; }, 5000);
+    }
+
+    function getStarFormPayload() {
+      return {
+        from: document.getElementById("f-from").value.trim() || "Anónimo",
+        to: document.getElementById("f-to").value.trim() || "Alguien especial",
+        promise: document.getElementById("f-promise").value.trim(),
+        reminder: document.getElementById("f-date").value || null,
+        points: Number(rPts.value),
+        speed: Number(rSpd.value),
+        ring: sRing.value,
+        color: cCol.value
+      };
+    }
+
+    async function loadRemoteStars() {
+      if (!supabaseClient) { starsLoadState = "error"; persist(); notify("No se pudo iniciar Supabase."); return; }
+      const data = [];
+      let error = null;
+      let lastNumber = 0;
+      while (true) {
+        const page = await supabaseClient.from("stars")
+          .select("number,from_name,to_name,promise,reminder,points,speed,ring,color")
+          .gt("number", lastNumber).order("number", { ascending: true }).limit(500);
+        if (page.error) { error = page.error; break; }
+        if (!page.data?.length) break;
+        data.push(...page.data);
+        lastNumber = page.data[page.data.length - 1].number;
+      }
+
+      if (error) {
+        starsLoadState = "error";
+        persist();
+        console.error("Supabase stars load error:", error);
+        notify("No se pudieron cargar las estrellas compartidas.");
+        return;
+      }
+
+      const remoteStars = (data || []).map((row, index) => makeStar({
+        number: Number(row.number),
+        from: row.from_name,
+        to: row.to_name,
+        promise: row.promise,
+        reminder: row.reminder || "",
+        points: row.points,
+        speed: Number(row.speed),
+        ring: row.ring,
+        color: row.color,
+        likes: 0
+      }, index));
+
+      const known = new Set(stars.map(star => star.number));
+      for (const remote of remoteStars) {
+        if (!known.has(remote.number)) { stars.push(remote); known.add(remote.number); }
+      }
+      starsLoadState = "ready";
+      persist();
+      if (!stars.length) notify("La galaxia está vacía. ¡Enciende la primera estrella!");
+    }
+
+    // La estrella solo se muestra después de recibir el registro creado y verificado por Supabase.
+    function createStarAfterPayPalPayment(serverStar) {
+      if (!serverStar || !serverStar.id) {
+        throw new Error("Supabase no devolvió una estrella válida.");
+      }
+
+      let newStar = makeStar({
+        number: Number(serverStar.number),
+        from: serverStar.from_name,
+        to: serverStar.to_name,
+        promise: serverStar.promise,
+        reminder: serverStar.reminder || "",
+        points: serverStar.points,
+        speed: Number(serverStar.speed),
+        ring: serverStar.ring,
+        color: serverStar.color,
+        paypalTxnId: serverStar.paypal_capture_id,
+        likes: 0
+      }, stars.length);
+
+      // Evita duplicar visualmente una estrella si PayPal reintenta la confirmación.
+      const existing = stars.find(star => star.number === newStar.number);
+      if (existing) newStar = existing;
+      else stars.push(newStar);
+      persist();
+
+      document.getElementById("f-promise").value = "";
+      document.getElementById("f-from").value = "";
+      document.getElementById("f-to").value = "";
+      document.getElementById("f-date").value = "";
+      document.getElementById("forge-modal").classList.remove("open");
+
+      panX = -newStar.wx;
+      panY = -newStar.wy;
+      showStar(newStar);
+      notify(`¡Felicidades! Pago confirmado · Estrella #${fmt(newStar.number)} encendida`);
+    }
+
+    // Carga el contenido compartido de la galaxia desde PostgreSQL.
+
+
+    // El SDK de PayPal solo presenta el checkout. La orden y la captura se procesan en Supabase.
+    function initPayPalFrontendButton() {
+      const container = document.getElementById("paypal-button-container");
+      const statusEl = document.getElementById("paypal-status");
+
+      if (!window.paypal || typeof window.paypal.Buttons !== "function") {
+        statusEl.textContent = "PayPal no está disponible. Recarga la página o inténtalo más tarde.";
+        return;
+      }
+
+      window.paypal.Buttons({
+        style: {
+          layout: "vertical",
+          color: "gold",
+          shape: "pill",
+          label: "pay"
+        },
+        onClick(_data, actions) {
+          const promise = document.getElementById("f-promise").value.trim();
+          if (!promise || promise.length > 1000) {
+            statusEl.textContent = "Escribe una promesa de 1 a 1000 caracteres antes de pagar.";
+            document.getElementById("f-promise").focus();
+            return actions.reject();
+          }
+          statusEl.textContent = "Preparando pago seguro...";
+          return actions.resolve();
+        },
+        async createOrder() {
+          const response = await fetch(`${SUPABASE_URL}/functions/v1/paypal-create-order`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "apikey": SUPABASE_ANON_KEY
+            },
+            body: JSON.stringify({ star: getStarFormPayload() })
+          });
+          const result = await response.json();
+          if (!response.ok || !result.id) {
+            throw new Error(result.error || "No fue posible crear la orden de PayPal.");
+          }
+          statusEl.textContent = "Orden creada. Continúa con el pago seguro de PayPal.";
+          return result.id;
+        },
+        async onApprove(data) {
+          statusEl.textContent = "Verificando y confirmando el pago de $1.00 USD...";
+          const response = await fetch(`${SUPABASE_URL}/functions/v1/paypal-capture-order`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "apikey": SUPABASE_ANON_KEY
+            },
+            body: JSON.stringify({ orderId: data.orderID })
+          });
+          const result = await response.json();
+          if (!response.ok || !result.success || !result.star) {
+            throw new Error(result.error || "No se pudo verificar el pago. La estrella no fue registrada.");
+          }
+
+          createStarAfterPayPalPayment(result.star);
+          statusEl.textContent = "Pago confirmado. ¡Tu estrella está encendida!";
+        },
+        onCancel() {
+          statusEl.textContent = "Pago cancelado. Tu estrella no se ha encendido.";
+        },
+        onError(err) {
+          console.error("PayPal / Supabase error:", err);
+          statusEl.textContent = err?.message || "Ocurrió un error. Verifica la configuración e inténtalo nuevamente.";
+        }
+      }).render(container).catch(err => { console.error(err); statusEl.textContent = "No se pudo cargar el botón de PayPal."; });
+    }
+
+    window.addEventListener("load", initPayPalFrontendButton);
+
+    // Dibujo de estrellas con anillos orbitales y estela
+    function drawFancyStar(c, x, y, s, t) {
+      const pts = Math.max(4, Math.min(12, s.points || 8));
+      const tail = 54 + s.speed * 24;
+      const tx = x - tail * 0.88;
+      const ty = y - tail * 0.48;
+
+      c.save();
+
+      const gTrail = c.createLinearGradient(x, y, tx, ty);
+      gTrail.addColorStop(0, s.color);
+      gTrail.addColorStop(0.55, s.color + "55");
+      gTrail.addColorStop(1, "rgba(0, 0, 0, 0)");
+      c.strokeStyle = gTrail;
+      c.lineWidth = 3.4;
+      c.lineCap = "round";
+      c.beginPath();
+      c.moveTo(x, y);
+      c.lineTo(tx, ty);
+      c.stroke();
+
+      const gAura = c.createRadialGradient(x, y, 1, x, y, 28);
+      gAura.addColorStop(0, "#ffffff");
+      gAura.addColorStop(0.32, s.color);
+      gAura.addColorStop(1, "rgba(0, 0, 0, 0)");
+      c.fillStyle = gAura;
+      c.beginPath();
+      c.arc(x, y, 28, 0, Math.PI * 2);
+      c.fill();
+
+      c.translate(x, y);
+      if (s.ring === "single" || s.ring === "double") {
+        c.save();
+        c.rotate(s.orbitTilt + t * 0.0005);
+        c.strokeStyle = s.color + "88";
+        c.lineWidth = 1.1;
+        c.beginPath();
+        c.ellipse(0, 0, 19, 7.5, 0, 0, Math.PI * 2);
+        c.stroke();
+        c.restore();
+      }
+      if (s.ring === "double") {
+        c.save();
+        c.rotate(-s.orbitTilt + 0.7 - t * 0.0004);
+        c.strokeStyle = "#ffffff66";
+        c.lineWidth = 0.9;
+        c.beginPath();
+        c.ellipse(0, 0, 22, 6, 0, 0, Math.PI * 2);
+        c.stroke();
+        c.restore();
+      }
+
+      c.rotate(s.rot + t * 0.0012);
+      c.fillStyle = s.color;
+      c.beginPath();
+      for (let i = 0; i < pts * 2; i++) {
+        const r = i % 2 === 0 ? 11.5 : 3.8;
+        const a = (i * Math.PI) / pts;
+        const px = Math.cos(a) * r;
+        const py = Math.sin(a) * r;
+        if (i === 0) c.moveTo(px, py);
+        else c.lineTo(px, py);
+      }
+      c.closePath();
+      c.fill();
+
+      c.fillStyle = "#ffffff";
+      c.beginPath();
+      c.arc(0, 0, 3.2, 0, Math.PI * 2);
+      c.fill();
+
+      c.restore();
+    }
+
+    function frame(t = 0) {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      for (const dot of starfield) {
+        const sx = ((dot.x + panX * 0.3) % w + w) % w;
+        const sy = ((dot.y + panY * 0.3) % h + h) % h;
+        ctx.fillStyle = `rgba(225, 236, 255, ${dot.a})`;
+        ctx.beginPath();
+        ctx.arc(sx, sy, dot.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      for (const s of stars) {
+        s.wx += s.speed * 0.75;
+        s.wy += s.speed * 0.38;
+        if (s.wx > 950) s.wx = -950;
+        if (s.wy > 580) s.wy = -580;
+
+        const sx = w * 0.5 + s.wx + panX;
+        const sy = h * 0.48 + s.wy + panY;
+        s._sx = sx;
+        s._sy = sy;
+
+        if (sx > -120 && sx < w + 120 && sy > -120 && sy < h + 120) {
+          drawFancyStar(ctx, sx, sy, s, t);
+        }
+      }
+
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+
+    canvas.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      moveAcc = 0;
+      canvas.classList.add("dragging");
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      moveAcc += Math.hypot(dx, dy);
+      panX += dx;
+      panY += dy;
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
+
+    window.addEventListener("pointerup", (e) => {
+      if (!dragging) return;
+      dragging = false;
+      canvas.classList.remove("dragging");
+      if (moveAcc < 7) {
+        const picked = stars.find((s) => Math.hypot((s._sx || -999) - e.clientX, (s._sy || -999) - e.clientY) < 26);
+        if (picked) showStar(picked);
+      }
+    });
+
+    document.getElementById("center-view").onclick = () => {
+      panX = 0;
+      panY = 0;
+    };
+
+    document.getElementById("lang-sel").onchange = (e) => {
+      lang = e.target.value;
+      const copy = {
+        es: {
+          h: "Arrastra para explorar la Galaxia Éter · Toca una estrella fugaz para leer su promesa",
+          c: "Encender mi Estrella ($1 USD)",
+          r: "🌙 Lluvia Nocturna",
+          er: "☀ Salir de Lluvia Nocturna",
+          p: "Buscar Estrella #1, #100.000, De o Para..."
+        },
+        en: {
+          h: "Drag to explore Ether Galaxy · Tap a shooting star to read its promise",
+          c: "Light my Star ($1 USD)",
+          r: "🌙 Night Rain",
+          er: "☀ Exit Night Rain",
+          p: "Search Star #1, #100.000, From or To..."
+        },
+        pt: {
+          h: "Arraste para explorar a Galáxia Éter · Toque uma estrela cadente para ler a promessa",
+          c: "Acender minha Estrela ($1 USD)",
+          r: "🌙 Chuva Noturna",
+          er: "☀ Sair da Chuva Noturna",
+          p: "Buscar Estrela #1, #100.000, De ou Para..."
+        }
+      }[lang];
+      document.getElementById("helper-txt").textContent = copy.h;
+      document.getElementById("cta-txt").textContent = copy.c;
+      document.getElementById("rain-toggle").textContent = copy.r;
+      document.getElementById("exit-rain").textContent = copy.er;
+      document.getElementById("search-input").placeholder = copy.p;
+      persist();
+    };
+
+    document.getElementById("rain-toggle").onclick = () => document.body.classList.add("rain-only");
+    document.getElementById("exit-rain").onclick = () => document.body.classList.remove("rain-only");
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, ch => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[ch]);
+    }
+    const sInput = document.getElementById("search-input");
+    const sDd = document.getElementById("search-dd");
+
+    sInput.addEventListener("input", () => {
+      const q = sInput.value.trim().toLowerCase().replace(/^#/, "");
+      if (!q) { sDd.classList.remove("open"); return; }
+      const hits = stars.filter((s) =>
+        String(s.number).includes(q) ||
+        fmt(s.number).toLowerCase().includes(q) ||
+        s.from.toLowerCase().includes(q) ||
+        s.to.toLowerCase().includes(q) ||
+        s.promise.toLowerCase().includes(q)
+      ).slice(0, 7);
+
+      sDd.innerHTML = hits.length
+        ? hits.map((h) => `<div class="search-row" data-n="${h.number}"><span><strong>Estrella #${fmt(h.number)}</strong> · ${escapeHTML(h.from)} → ${escapeHTML(h.to)}</span><span style="color:var(--gold);">Abrir</span></div>`).join("")
+        : `<div class="search-row"><span>Sin resultados</span></div>`;
+      sDd.classList.add("open");
+    });
+
+    sDd.addEventListener("click", (e) => {
+      const row = e.target.closest(".search-row");
+      if (!row || !row.dataset.n) return;
+      const target = stars.find((s) => String(s.number) === row.dataset.n);
+      if (target) {
+        panX = -target.wx;
+        panY = -target.wy;
+        sDd.classList.remove("open");
+        showStar(target);
+      }
+    });
+
+    document.querySelectorAll("[data-close]").forEach((b) => {
+      b.onclick = () => document.getElementById(b.dataset.close).classList.remove("open");
+    });
+
+    document.getElementById("terms-btn").onclick = () => {
+      document.getElementById("info-title").textContent = "Términos y Soporte — Estrellas Virtuales";
+      document.getElementById("info-text").textContent =
+        "Espacio conmemorativo de promesas en la Galaxia Éter 2026. No se permite contenido ofensivo ni spam. Pagos gestionados por PayPal bajo el nombre comercial Estrellas Virtuales.";
+      document.getElementById("info-modal").classList.add("open");
+    };
+
+    document.getElementById("report-btn").onclick = () => {
+      document.getElementById("info-title").textContent = "Denunciar contenido inapropiado";
+      document.getElementById("info-text").textContent =
+        "Si detectas una estrella con texto inapropiado, anota su número de estrella y contacta al soporte de Estrellas Virtuales para revisarla y retirarla.";
+      document.getElementById("info-modal").classList.add("open");
+    };
+
+    const mCanvas = document.getElementById("mini-canvas");
+    const mCtx = mCanvas.getContext("2d");
+    const rPts = document.getElementById("r-pts");
+    const rSpd = document.getElementById("r-spd");
+    const sRing = document.getElementById("s-ring");
+    const cCol = document.getElementById("c-col");
+
+    function syncLabels() {
+      document.getElementById("v-pts").textContent = rPts.value;
+      document.getElementById("v-spd").textContent = Number(rSpd.value).toFixed(1);
+    }
+    [rPts, rSpd].forEach((i) => i.addEventListener("input", syncLabels));
+
+    function miniFrame(t = 0) {
+      mCtx.clearRect(0, 0, mCanvas.width, mCanvas.height);
+      drawFancyStar(mCtx, mCanvas.width * 0.58, mCanvas.height * 0.56, {
+        points: Number(rPts.value),
+        speed: Number(rSpd.value),
+        ring: sRing.value,
+        color: cCol.value,
+        rot: 0.3,
+        orbitTilt: 0.35
+      }, t);
+      requestAnimationFrame(miniFrame);
+    }
+    requestAnimationFrame(miniFrame);
+
+    document.getElementById("open-forge").onclick = () => {
+      syncLabels();
+      document.getElementById("forge-modal").classList.add("open");
+    };
+
+    document.querySelectorAll(".d-chip").forEach((ch) => {
+      ch.onclick = () => {
+        const dt = new Date();
+        dt.setDate(dt.getDate() + Number(ch.dataset.add));
+        document.getElementById("f-date").value = dt.toISOString().split("T")[0];
+      };
+    });
+
+    function showStar(s) {
+      currentStar = s;
+      document.getElementById("d-title").textContent = `Estrella #${fmt(s.number)}`;
+      document.getElementById("d-people").textContent = `De: ${s.from}  →  Para: ${s.to}`;
+      document.getElementById("d-promise").textContent = `“${s.promise}”`;
+      document.getElementById("d-date").textContent = s.reminder ? `Recordatorio: ${s.reminder}` : "Sin fecha fija";
+      document.getElementById("d-likes").textContent = s.likes || 0;
+      document.getElementById("detail-modal").classList.add("open");
+    }
+
+    document.getElementById("d-light-btn").onclick = () => {
+      if (!currentStar) return;
+      currentStar.likes = (currentStar.likes || 0) + 1;
+      document.getElementById("d-likes").textContent = currentStar.likes;
+      persist();
+    };
+
+    document.getElementById("d-copy-btn").onclick = () => {
+      if (!currentStar) return;
+      const link = `${window.location.origin}${window.location.pathname}?estrella=${currentStar.number}`;
+      navigator.clipboard?.writeText(link);
+      notify(`Enlace de Estrella #${fmt(currentStar.number)} copiado`);
+    };
+
+    (async () => {
+      try { await loadRemoteStars(); } catch (error) {
+        console.error("Error al cargar estrellas:", error);
+        starsLoadState = "error";
+        persist();
+        notify("No se pudieron cargar las estrellas. Recarga la página.");
+      }
+      const targetNum = new URLSearchParams(window.location.search).get("estrella");
+      if (!targetNum) return;
+      const found = stars.find((s) => String(s.number) === String(targetNum));
+      if (found) {
+        panX = -found.wx;
+        panY = -found.wy;
+        showStar(found);
+      }
+    })();
+  </script>
+</body>
+</html>
