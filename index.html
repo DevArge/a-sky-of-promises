@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Galaxia Éter 2026 — Estrellas Virtuales</title> 
+  <title>Galaxia Aevora — A Sky of Promises</title> 
 
   <!--
     SDK oficial de PayPal para Frontend:
@@ -473,9 +473,114 @@
       .cols-2 { grid-template-columns: 1fr; }
     }
   </style>
+  <style>
+/* Aevora, fase 1. Capa visual independiente del checkout. */
+:root{--panel:rgba(12,15,32,.87);--panel-solid:#11162b;--line:rgba(184,192,236,.18);--gold:#efd49d;--gold-2:#b98c4f;--muted:#b2b8d0}
+html,body{background:#060817;color:#f4f0fa;font-family:system-ui,-apple-system,sans-serif}
+.brand-card,.ctrl-btn,.search-input,.helper-pill,.modal-card{border-color:var(--line);box-shadow:0 8px 32px #0003;backdrop-filter:blur(16px)}
+.brand-name{letter-spacing:.04em;font-weight:600}.brand-count{font-size:.72rem}.topbar{grid-template-columns:auto minmax(140px,1fr) auto;gap:10px}.top-controls{flex-wrap:wrap;justify-content:flex-end}.ctrl-btn{white-space:nowrap}.gold-cta{background:linear-gradient(115deg,#fff0c8,#e5bd7f);color:#211827;box-shadow:0 8px 40px #e5bd7f30}.modal-card{background:linear-gradient(155deg,#151b32,#0b1021);border-radius:20px}.detail-box{background:#ffffff05}.bottom-dock{bottom:58px}.sub-meta{font-size:.7rem}.field input,.field textarea{user-select:text;-webkit-user-select:text}.modal-card button:focus-visible,.ctrl-btn:focus-visible,.av-btn:focus-visible{outline:2px solid #efcf94;outline-offset:3px}
+.av-btn{border:1px solid var(--line);border-radius:11px;padding:9px 13px;background:#171c34e8;color:#f2e9fa;cursor:pointer;font:inherit;font-size:.82rem}.av-btn:hover{background:#29304d}.av-btn:disabled{opacity:.43;cursor:not-allowed}.av-primary{background:#e9ca91;color:#211b29;border-color:#e9ca91;font-weight:650}.av-muted{font-size:.76rem;line-height:1.55;color:var(--muted)}.av-heading{font-size:1rem;margin:13px 0 7px;color:#edddb8}.av-stack{display:grid;gap:9px}.av-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.av-row>*{min-width:0}.av-spread{justify-content:space-between}.av-input{width:100%;background:#080d1e;color:#f4f0fa;border:1px solid var(--line);padding:10px;border-radius:9px;user-select:text}.av-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.av-resource{border:1px solid var(--line);background:#ffffff04;padding:10px;border-radius:12px}.av-resource strong{display:block;font-size:1.05rem;color:var(--gold)}.av-resource small{color:var(--muted)}.av-skin{min-height:95px;text-align:left;display:grid;grid-template-columns:42px 1fr;gap:8px;align-items:center}.av-skin .av-skin-icon{font-size:28px;text-align:center}.av-skin small{display:block;font-size:.67rem;line-height:1.4;white-space:normal;color:var(--muted)}.av-skin[aria-pressed=true]{border-color:#eac98f;box-shadow:0 0 15px #eac98f22}.av-skin[aria-disabled=true]{opacity:.6}.av-progress{height:5px;border-radius:10px;background:#252c44;overflow:hidden;margin-top:8px}.av-progress>i{display:block;height:100%;background:linear-gradient(90deg,#a89ce7,#edce96)}.av-settings label{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.8rem}.av-settings input[type=range]{width:45%;accent-color:#e7c88c}.av-settings input[type=color]{height:32px;width:48px;background:none;border:none}.av-settings select{max-width:60%}
+#av-hud{position:fixed;z-index:25;left:16px;bottom:55px;max-width:min(360px,calc(100vw - 120px));display:none;gap:7px;pointer-events:none}#av-hud>*{pointer-events:auto}#av-hud .av-hud-info{background:#0b1025bb;padding:10px 12px;border:1px solid var(--line);border-radius:12px;backdrop-filter:blur(12px)}#av-hud-title{font-size:.87rem;color:#f2dcae}#av-hud-sub{font-size:.72rem;color:#bcc4dc;line-height:1.4;margin-top:3px}#av-hud-actions{display:flex;gap:6px;flex-wrap:wrap}#av-pulse{display:none;position:fixed;right:19px;bottom:66px;z-index:26;border-radius:50%;width:58px;height:58px;border:1px solid #e6cc9b90;background:#251f3eaa;color:#ffe8b9;font-size:28px;box-shadow:0 0 28px #d6b6fc30;cursor:pointer;touch-action:manipulation}#av-zoom{position:fixed;right:17px;top:110px;display:flex;flex-direction:column;gap:5px;z-index:24}#av-zoom button{width:36px;height:36px;padding:0;font-size:17px}#av-toast{position:fixed;top:24%;left:50%;transform:translateX(-50%);z-index:55;text-align:center;color:#fae3b5;background:#13192edb;border:1px solid #e6cc9b50;border-radius:30px;padding:9px 18px;max-width:90%;opacity:0;pointer-events:none;transition:opacity .5s}#av-toast.visible{opacity:1}#av-return{display:none;position:fixed;top:12px;left:12px;z-index:26}body.av-voyage .topbar,body.av-voyage .bottom-dock,body.av-voyage .bottom-bar{opacity:0;visibility:hidden;pointer-events:none}body.av-voyage #av-hud,body.av-follow #av-hud{display:grid}body.av-voyage #av-pulse,body.av-voyage #av-return{display:block}body.av-voyage #av-zoom{top:55px}body.av-voyage #av-hud,body.av-voyage #av-pulse{transition:opacity .7s}body.av-voyage.av-idle #av-hud,body.av-voyage.av-idle #av-pulse{opacity:.25}body.av-voyage.av-idle #av-return{opacity:.65}body.rain-only #av-hud,body.rain-only #av-pulse,body.rain-only #av-zoom{display:none}#av-favs-list button{width:100%;text-align:left}#av-guest-label{color:#e9c98d}.av-badge{font-size:.65rem;color:#c8b8ee;background:#b79bff12;border:1px solid #b79bff30;padding:3px 7px;border-radius:9px}.av-divider{border:0;border-top:1px solid var(--line);margin:13px 0}.av-smalllink{background:none;border:none;color:#b6bad4;font-size:.72rem;text-decoration:underline;cursor:pointer}#av-report-reason{width:100%}.av-pending{border:1px solid #e7c98a45;background:#e7c98a0b;padding:10px;border-radius:10px;font-size:.76rem;color:#e1cda9;line-height:1.5}.av-more{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.av-preview-note{margin:7px 0;font-size:.72rem;color:var(--muted)}
+@media(max-width:820px){.topbar{top:10px;left:10px;right:10px;grid-template-columns:1fr auto;gap:7px}.top-controls{gap:4px}.brand-card{padding:8px 10px}.brand-card svg{width:20px}.brand-name{font-size:.91rem}.top-controls .ctrl-btn{font-size:.7rem;padding:0 7px;height:32px}.top-controls .ctrl-select{height:32px}.search-input{height:36px}.search-dd{top:40px}.bottom-dock{bottom:52px;gap:8px}.gold-cta{font-size:.9rem;padding:12px 22px}.helper-pill{font-size:.7rem}.sub-meta{font-size:.65rem}.modal-card{padding:15px;max-height:90dvh}.av-btn{font-size:.75rem;padding:9px}.av-skin{grid-template-columns:31px 1fr;min-height:83px}.av-skin .av-skin-icon{font-size:22px}#av-zoom{top:115px;right:10px}#av-hud{bottom:32px;left:10px}#av-pulse{bottom:39px;right:12px}body.av-voyage #av-zoom{top:55px} .bottom-bar{left:10px;right:10px}.av-more{gap:5px}}
+@media(max-width:440px){.top-controls #center-view{display:none}.topbar{grid-template-columns:1fr auto}.top-controls #rain-toggle{max-width:90px;overflow:hidden;text-overflow:ellipsis}.top-controls #av-audio-open{padding:0 7px}.top-controls #av-favs-open{padding:0 7px}.av-grid{gap:6px}.brand-count{font-size:.65rem}.av-skin{min-height:94px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+#sky:focus{outline:none}
+/* Evita que el zoom tape el buscador en pantallas estrechas. */
+@media(max-width:820px){#av-zoom{top:165px}.top-controls #rain-toggle{max-width:none}.brand-card{min-width:0}.brand-count{overflow-wrap:anywhere}.brand-count #counter-txt{line-height:1.25}}
+@media(max-width:440px){.top-controls #rain-toggle{font-size:.67rem}.brand-card{gap:7px}.brand-card svg{flex-shrink:0;width:16px}.brand-name{font-size:.85rem}.top-controls{max-width:245px}}
+
+#av-retry-stars{font:inherit;color:var(--gold);background:none;border:1px solid var(--line-gold);border-radius:6px;padding:2px 5px;cursor:pointer}#av-retry-stars[hidden]{display:none}
+
+/* Aevora 1.7: degradado fijo que se funde por opacidad, sin destellos negros. */
+#report-btn, #av-report-star, #av-report-send {
+  position: relative;
+  isolation: isolate;
+  border-radius: 999px;
+  transition: transform .18s ease, box-shadow .18s ease, color .18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+#report-btn, #av-report-star {
+  padding: 6px 11px;
+  background: transparent;
+  text-decoration: none;
+}
+#report-btn { color: var(--muted); }
+#av-report-star { color: #b6bad4; }
+#av-report-send { background: #e9ca91; color: #211827; }
+#report-btn::before, #av-report-star::before, #av-report-send::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(115deg, #fff0c8, #e5bd7f);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .18s ease;
+}
+#report-btn:hover, #av-report-star:hover, #av-report-send:hover,
+#report-btn:focus-visible, #av-report-star:focus-visible, #av-report-send:focus-visible {
+  color: #211827;
+  box-shadow: 0 10px 26px rgba(245, 198, 93, .40);
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+#report-btn:hover::before, #av-report-star:hover::before, #av-report-send:hover::before,
+#report-btn:focus-visible::before, #av-report-star:focus-visible::before, #av-report-send:focus-visible::before {
+  opacity: 1;
+}
+#report-btn:focus-visible, #av-report-star:focus-visible, #av-report-send:focus-visible {
+  outline: 2px solid #fff0c8;
+  outline-offset: 3px;
+}
+#report-btn:active, #av-report-star:active, #av-report-send:active { transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  #report-btn:hover, #av-report-star:hover, #av-report-send:hover,
+  #report-btn:focus-visible, #av-report-star:focus-visible, #av-report-send:focus-visible { transform: none; }
+}
+
+/* Aevora 1.8: Seguir estrella conserva su dorado al entrar y salir del hover. */
+#av-follow-star {
+  position: relative;
+  isolation: isolate;
+  border-radius: 999px;
+  background: #e9ca91;
+  color: #211827;
+  border-color: #e9ca91;
+  transition: transform .18s ease, box-shadow .18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+#av-follow-star::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(115deg, #fff0c8, #e5bd7f);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .18s ease;
+}
+#av-follow-star:hover, #av-follow-star:focus-visible {
+  background: #e9ca91;
+  color: #211827;
+  box-shadow: 0 10px 26px rgba(245, 198, 93, .40);
+  transform: translateY(-2px);
+}
+#av-follow-star:hover::before, #av-follow-star:focus-visible::before { opacity: 1; }
+#av-follow-star:focus-visible { outline: 2px solid #fff0c8; outline-offset: 3px; }
+#av-follow-star:active { transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  #av-follow-star:hover, #av-follow-star:focus-visible { transform: none; }
+}
+/* Private access UI, same visual system. */
+#av-auth-form[hidden],#av-owner-panel[hidden],#av-recover-purchase[hidden]{display:none!important}.av-secret{font-size:1rem;user-select:text;overflow-wrap:anywhere;color:var(--gold)}#av-issued-key{font-size:1.4rem;letter-spacing:.12em;font-weight:700}#av-account-status{margin:8px 0;min-height:1em}#d-title{overflow-wrap:anywhere}#av-purchase-key{z-index:65}
+
+</style>
 </head>
 <body>
-  <canvas id="sky"></canvas>
+  <canvas id="sky" tabindex="0" aria-label="Galaxia interactiva; usa el ratón o los dedos para explorar"></canvas>
 
   <header class="topbar">
     <div class="brand-card">
@@ -484,10 +589,11 @@
         <circle cx="24" cy="24" r="4.5" fill="#fffdf5" />
       </svg>
       <div>
-        <div class="brand-name">Galaxia Éter 2026</div>
+        <div class="brand-name">Galaxia Aevora</div>
         <div class="brand-count">
           <span class="count-dot"></span>
           <span id="counter-txt">Cargando estrellas…</span>
+          <button id="av-retry-stars" type="button" hidden>Diagnóstico</button>
         </div>
       </div>
     </div>
@@ -505,7 +611,9 @@
     </div>
 
     <div class="top-controls">
-      <button class="ctrl-btn" id="center-view">+ Centrar</button>
+      <button class="ctrl-btn" id="center-view">⌂ Centrar</button>
+      <button class="ctrl-btn" id="av-audio-open">♫ Audio</button>
+      <button class="ctrl-btn" id="av-favs-open">♡ Mi universo</button>
       <select class="ctrl-select" id="lang-sel" aria-label="Idioma">
         <option value="es">ES</option>
         <option value="en">EN</option>
@@ -517,7 +625,7 @@
 
   <main class="bottom-dock">
     <div class="helper-pill" id="helper-txt">
-      Arrastra para explorar la Galaxia Éter · Toca una estrella fugaz para leer su promesa
+      Explora Aevora · Toca una estrella para descubrir su historia
     </div>
 
     <button class="gold-cta" id="open-forge">
@@ -525,10 +633,11 @@
       <span id="cta-txt">Encender mi Estrella ($1 USD)</span>
     </button>
 
+    <div class="av-more"><button class="av-btn" id="av-guest-open">✧ Viaje estelar gratis</button></div>
     <div class="sub-meta">
-      <span>Estrellas Virtuales</span>
+      <span>A Sky of Promises</span>
       <span>·</span>
-      <span>PayPal · Sandbox (pruebas)</span>
+      <span>PayPal · Pago seguro</span>
       <span>·</span>
       <button class="ghost-link" id="terms-btn">Términos y Soporte</button>
     </div>
@@ -545,7 +654,7 @@
   <div class="modal-bg" id="forge-modal">
     <div class="modal-card">
       <div class="modal-top">
-        <h2>Encender Estrella · Galaxia Éter 2026</h2>
+        <h2>Encender Estrella · Galaxia Aevora</h2>
         <button class="x-btn" data-close="forge-modal">✕</button>
       </div>
 
@@ -586,12 +695,14 @@
         </div>
         <div class="field">
           <label>Para</label>
-          <input type="text" id="f-to" placeholder="Destinatario o 2027" />
+          <input type="text" id="f-to" placeholder="Destinatario (opcional)" />
         </div>
       </div>
 
+      <div class="field"><label for="f-star-name">Nombre de tu estrella *</label><input id="f-star-name" type="text" maxlength="80" placeholder="Ej. Luz de esperanza" required></div>
+      <div class="field"><label for="f-email">Correo de respaldo *</label><input class="av-input" id="f-email" type="email" maxlength="254" autocomplete="email" placeholder="tu@email.com" required><p class="av-preview-note">Usaremos el correo de PayPal cuando esté disponible. Si no, este correo será tu identificador. No se publica.</p></div>
       <div class="field">
-        <label>Promesa al cerrar el 2026 *</label>
+        <label>Tu deseo o promesa *</label>
         <textarea id="f-promise" maxlength="1000" rows="2" placeholder="Escribe tu promesa..."></textarea>
       </div>
 
@@ -605,10 +716,11 @@
         </div>
       </div>
 
+      <p class="av-preview-note">La fecha se guarda con tu promesa. El envío automático de correos se habilitará en la fase 2.</p>
       <!-- Zona de conexión con PayPal en Frontend -->
       <div class="paypal-zone">
         <div class="paypal-status" id="paypal-status">
-          Modo de pruebas Sandbox: completa tu promesa y simula un pago de $1.00 USD.
+          Completa tu promesa antes de continuar al pago de $1.00 USD.
         </div>
         <div id="paypal-button-container"></div>
       </div>
@@ -630,7 +742,11 @@
       <div class="btn-row">
         <button class="sec-btn" id="d-light-btn">✨ Enviar Luz (<span id="d-likes">0</span>)</button>
         <button class="sec-btn" id="d-copy-btn">🔗 Copiar enlace</button>
+        <button class="av-btn av-primary" id="av-follow-star">✧ Seguir estrella</button>
+        <button class="av-btn" id="av-save-star">♡ Guardar</button>
       </div>
+      <p class="av-preview-note">Una luz por dirección IP para cada estrella. El contador es compartido.</p>
+      <div style="text-align:right"><button class="av-smalllink" id="av-report-star">⚑ Denunciar estrella</button></div>
     </div>
   </div>
 
@@ -644,6 +760,17 @@
       <p class="detail-quote" id="info-text" style="font-size:0.9rem;color:#cbd5e1;"></p>
     </div>
   </div>
+
+<div class="modal-bg" id="av-purchase-key"><div class="modal-card"><div class="modal-top"><h2>Tu estrella está encendida</h2></div><p class="av-muted">Guarda estos datos en un lugar seguro. Tu llave permite volver a entrar y recuperar tus checkpoints. No se publica ni se envía por correo en esta versión.</p><div class="detail-box av-stack"><div id="av-issued-email" class="av-secret"></div><div id="av-issued-key" class="av-secret"></div><button class="av-btn" id="av-copy-issued">Copiar datos de acceso</button></div><button class="av-btn av-primary" id="av-key-done">He guardado mi Llave Estelar</button></div></div>
+<!-- AEVORA FASE 2: UI adicional. No modifica contratos de PayPal ni Supabase. -->
+<div id="av-zoom" aria-label="Zoom"><button class="av-btn" id="av-in" aria-label="Acercar">+</button><button class="av-btn" id="av-out" aria-label="Alejar">−</button><button class="av-btn" id="av-reset" aria-label="Restablecer zoom">⌂</button></div>
+<button id="av-return" class="av-btn">← Salir del viaje</button>
+<div id="av-hud" aria-live="polite"><div class="av-hud-info"><div id="av-hud-title"></div><div id="av-hud-sub"></div></div><div id="av-hud-actions"><button class="av-btn" id="av-inventory">✧ Legado</button><button class="av-btn" id="av-rest">Pausar viaje</button><button class="av-btn" id="av-stop-follow">Dejar de seguir</button></div></div>
+<button id="av-pulse" aria-label="Emitir onda de luz" title="Onda de luz · Espacio">✧</button><div id="av-toast" role="status"></div>
+<div class="modal-bg" id="av-legado"><div class="modal-card"><div class="modal-top"><h2>Legado estelar</h2><button class="x-btn" data-close="av-legado" aria-label="Cerrar">✕</button></div><p class="av-muted"><span id="av-legado-progress">Viaje de invitado · sin guardado en la nube.</span></p><div class="av-grid" id="av-resources" style="margin-top:12px"></div><h3 class="av-heading">Aspectos desbloqueables</h3><p class="av-muted">Explora sin prisa. No se consumen recursos al equipar un aspecto.</p><div id="av-skins" class="av-grid" style="margin-top:9px"></div><hr class="av-divider"><h3 class="av-heading">Tu estilo original</h3><div class="av-settings av-stack"><label>Color <input id="av-guest-color" type="color" value="#ffd99c"></label><label>Puntas <input id="av-guest-points" type="range" min="4" max="12" value="6"></label><label>Brillo <input id="av-guest-bright" type="range" min="30" max="100" value="80"></label><label>Longitud de estela <input id="av-guest-tail" type="range" min="65" max="350" value="210"></label><label>Forma horizontal <input id="av-guest-x" type="range" min="60" max="150" value="100"></label><label>Forma vertical <input id="av-guest-y" type="range" min="60" max="150" value="100"></label></div><p class="av-muted" style="margin-top:10px">Estos ajustes se aplican a la estrella invitada de aspecto Origen. La personalización avanzada de estrellas compradas se conectará en fase 2.</p></div></div>
+<div class="modal-bg" id="av-audio"><div class="modal-card"><div class="modal-top"><h2>Ambiente de Aevora</h2><button class="x-btn" data-close="av-audio" aria-label="Cerrar">✕</button></div><p class="av-muted">Música sintetizada original y sonidos suaves. El audio solo empieza con tu permiso.</p><div class="av-stack av-settings" style="margin-top:15px"><button class="av-btn av-primary" id="av-sound-toggle">Activar sonido</button><label>Música <input id="av-music-volume" type="range" min="0" max="100" value="28"></label><label>Efectos <input id="av-fx-volume" type="range" min="0" max="100" value="35"></label><label>Ambiente <select class="ctrl-select" id="av-soundscape"><option value="dream">Sueños celestiales</option><option value="deep">Espacio profundo</option><option value="quiet">Solo efectos</option></select></label><label>Calidad gráfica <select class="ctrl-select" id="av-quality"><option value="auto">Automática</option><option value="low">Ligera</option><option value="high">Alta</option></select></label><button class="av-btn" id="av-fullscreen">Pantalla completa</button></div></div></div>
+<div class="modal-bg" id="av-favs"><div class="modal-card"><div class="modal-top"><h2>Mi universo</h2><button class="x-btn" data-close="av-favs" aria-label="Cerrar">✕</button></div><p class="av-muted">Estrellas favoritas de este navegador. Guardarlas no concede propiedad ni permisos de control.</p><div class="av-stack" id="av-favs-list" style="margin-top:12px"></div><hr class="av-divider"><h3 class="av-heading">Mis estrellas · Llave Estelar</h3><div id="av-auth-form" class="av-stack"><p class="av-muted">Entra con el correo y la Llave Estelar de tu compra. Cada llave corresponde a una estrella.</p><form id="av-login-form" class="av-stack"><input id="av-login-email" class="av-input" type="email" autocomplete="email" placeholder="Correo electrónico" required><input id="av-login-key" class="av-input" type="password" autocomplete="current-password" placeholder="XXXX-XXXX" required maxlength="9"><label class="av-muted"><input type="checkbox" id="av-remember"> Recordar dispositivo durante 30 días</label><button class="av-btn av-primary" type="submit">Entrar</button></form></div><div id="av-owner-panel" class="av-stack" hidden><p id="av-owner-info" class="av-muted"></p><button class="av-btn av-primary" id="av-owner-travel">✧ Viajar con mi estrella</button><button class="av-btn" id="av-checkpoint-retry">Reintentar checkpoint</button><button class="av-btn" id="av-logout">Cerrar sesión</button></div><p class="av-muted" id="av-account-status" role="status"></p><button class="av-btn" id="av-recover-purchase" hidden>Recuperar compra pendiente de este navegador</button></div></div>
+<div class="modal-bg" id="av-report"><div class="modal-card"><div class="modal-top"><h2>Denunciar estrella</h2><button class="x-btn" data-close="av-report" aria-label="Cerrar">✕</button></div><p class="av-muted" id="av-report-number"></p><label class="av-heading" for="av-report-reason">Motivo</label><select class="ctrl-select" id="av-report-reason"><option>Contenido ofensivo u obsceno</option><option>Acoso o insultos</option><option>Discriminación</option><option>Datos personales sin permiso</option><option>Spam</option></select><div class="field" style="margin-top:12px"><label for="av-report-details">Detalles adicionales (opcional)</label><textarea id="av-report-details" rows="3" maxlength="600" placeholder="Describe brevemente el problema."></textarea></div><p class="av-muted" style="overflow-wrap:anywhere">Destino: <a style="color:var(--gold)" href="mailto:estrellasvirtualesweb@gmail.com">estrellasvirtualesweb@gmail.com</a></p><p class="av-pending" style="margin-top:12px">Se abrirá tu aplicación de correo con la denuncia preparada. Revisa el mensaje y pulsa Enviar allí. Este canal provisional no registra votos ni elimina estrellas automáticamente.</p><a class="av-btn av-primary" id="av-report-send" style="margin-top:10px;text-decoration:none;display:inline-flex" href="mailto:estrellasvirtualesweb@gmail.com">Abrir correo de denuncia</a></div></div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
@@ -662,6 +789,7 @@
     function makeStar(obj, i) {
       return {
         number: obj.number || i + 1,
+        name: String(obj.name || ""),
         from: obj.from || "Anónimo",
         to: obj.to || "Alguien especial",
         promise: obj.promise || "",
@@ -682,6 +810,7 @@
     // Supabase es la única fuente de estrellas de la galaxia.
     let stars = [];
     let starsLoadState = "loading";
+    let phase2Schema = false;
 
     let lang = "es";
     let panX = 0;
@@ -716,9 +845,12 @@
     }
 
     function persist() {
-
       const label = lang === "en" ? "Stars" : lang === "pt" ? "Estrelas" : "Estrellas";
-      document.getElementById("counter-txt").textContent = starsLoadState === "loading" ? "Cargando estrellas…" : starsLoadState === "error" ? "Error al cargar estrellas" : `${fmt(stars.length)} / ${fmt(CAP)} ${label}`;
+      const counter = document.getElementById("counter-txt");
+      counter.textContent = starsLoadState === "loading" ? (stars.length ? `${fmt(stars.length)} ${label} · cargando…` : "Cargando estrellas…") : starsLoadState === "error" ? (stars.length ? `${fmt(stars.length)} ${label} · carga parcial` : "Error de conexión") : `${fmt(stars.length)} / ${fmt(CAP)} ${label}`;
+      counter.title = starsLoadState === "error" ? (loadRemoteStars.lastError || "Error de conexión") : starsLoadState === "ready" && !stars.length ? "Supabase respondió sin filas visibles" : "";
+      const retry = document.getElementById("av-retry-stars");
+      if (retry) retry.hidden = !(starsLoadState === "error" || (starsLoadState === "ready" && !stars.length));
     }
     persist();
 
@@ -731,6 +863,8 @@
 
     function getStarFormPayload() {
       return {
+        star_name: document.getElementById("f-star-name").value.trim(),
+        email: document.getElementById("f-email").value.trim(),
         from: document.getElementById("f-from").value.trim() || "Anónimo",
         to: document.getElementById("f-to").value.trim() || "Alguien especial",
         promise: document.getElementById("f-promise").value.trim(),
@@ -747,10 +881,12 @@
       const data = [];
       let error = null;
       let lastNumber = 0;
+      let extended = true;
       while (true) {
         const page = await supabaseClient.from("stars")
-          .select("number,from_name,to_name,promise,reminder,points,speed,ring,color")
+          .select(extended?"number,star_name,from_name,to_name,promise,reminder,points,speed,ring,color,light_count":"number,from_name,to_name,promise,reminder,points,speed,ring,color")
           .gt("number", lastNumber).order("number", { ascending: true }).limit(500);
+        if(page.error && extended && lastNumber===0 && ["42703","PGRST204"].includes(page.error.code)){extended=false;continue;}
         if (page.error) { error = page.error; break; }
         if (!page.data?.length) break;
         data.push(...page.data);
@@ -767,6 +903,7 @@
 
       const remoteStars = (data || []).map((row, index) => makeStar({
         number: Number(row.number),
+        name: row.star_name,
         from: row.from_name,
         to: row.to_name,
         promise: row.promise,
@@ -775,16 +912,42 @@
         speed: Number(row.speed),
         ring: row.ring,
         color: row.color,
-        likes: 0
+        likes: Number(row.light_count)||0
       }, index));
 
       const known = new Set(stars.map(star => star.number));
       for (const remote of remoteStars) {
-        if (!known.has(remote.number)) { stars.push(remote); known.add(remote.number); }
+        if (!known.has(remote.number)) { stars.push(remote); known.add(remote.number); } else {const old=stars.find(s=>s.number===remote.number);old.likes=Math.max(old.likes,remote.likes);old.name=remote.name;}
       }
+      phase2Schema=extended;
       starsLoadState = "ready";
       persist();
       if (!stars.length) notify("La galaxia está vacía. ¡Enciende la primera estrella!");
+    }
+
+    // Adaptador de interfaz: el cargador original no se altera.
+    async function refreshAevoraStars() {
+      if (refreshAevoraStars.running) return;
+      refreshAevoraStars.running = true;
+      loadRemoteStars.lastError = "";
+      starsLoadState = "loading";
+      persist();
+      try {
+        await loadRemoteStars();
+        if (starsLoadState === "error") {
+          loadRemoteStars.lastError = !supabaseClient
+            ? "El SDK original de Supabase no se cargó. Revisa la petición a cdn.jsdelivr.net en Red (F12)."
+            : "La consulta original devolvió un error. Revisa la consola (F12), mensaje Supabase stars load error, y la petición stars en Red.";
+        }
+      } catch (error) {
+        starsLoadState = "error";
+        loadRemoteStars.lastError = String(error?.message || error);
+        console.error("Supabase stars load error:", error);
+      } finally {
+        refreshAevoraStars.running = false;
+        persist();
+        document.dispatchEvent(new Event("aevora:stars-loaded"));
+      }
     }
 
     // La estrella solo se muestra después de recibir el registro creado y verificado por Supabase.
@@ -795,6 +958,7 @@
 
       let newStar = makeStar({
         number: Number(serverStar.number),
+        name: serverStar.star_name,
         from: serverStar.from_name,
         to: serverStar.to_name,
         promise: serverStar.promise,
@@ -803,8 +967,7 @@
         speed: Number(serverStar.speed),
         ring: serverStar.ring,
         color: serverStar.color,
-        paypalTxnId: serverStar.paypal_capture_id,
-        likes: 0
+                likes: Number(serverStar.light_count)||0
       }, stars.length);
 
       // Evita duplicar visualmente una estrella si PayPal reintenta la confirmación.
@@ -814,6 +977,8 @@
       persist();
 
       document.getElementById("f-promise").value = "";
+      document.getElementById("f-star-name").value = "";
+      document.getElementById("f-email").value = "";
       document.getElementById("f-from").value = "";
       document.getElementById("f-to").value = "";
       document.getElementById("f-date").value = "";
@@ -825,6 +990,32 @@
       notify(`¡Felicidades! Pago confirmado · Estrella #${fmt(newStar.number)} encendida`);
     }
 
+    function showConnectionDiagnostic() {
+      document.getElementById("info-title").textContent = "Conexión con Supabase";
+      const info = document.getElementById("info-text");
+      info.textContent = starsLoadState === "error" ? (loadRemoteStars.lastError || "Error desconocido") : "Supabase respondió correctamente, pero no devolvió filas visibles. Si ya había estrellas, revisar el proyecto, tabla y permisos de lectura (RLS).";
+      if (starsLoadState === "error") {
+        info.textContent += "\n\nOrigen: " + (location.protocol === "file:" ? "archivo local (file://)" : location.origin) +
+          " · Navegador: " + (navigator.onLine ? "en línea (no garantiza acceso al servidor)" : "sin conexión") +
+          " · Biblioteca SDK: " + (window.supabase?.createClient ? "disponible" : "no cargada") +
+          "\nEl cargador es idéntico al original. Si el original funciona en local, compara ambas peticiones en F12 > Red. No cambies las claves ni los permisos.";
+      }
+      info.style.whiteSpace = "pre-wrap";
+      info.style.overflowWrap = "anywhere";
+      const modal = document.getElementById("info-modal");
+      const card = modal.querySelector(".modal-card");
+      const old = document.getElementById("av-diagnostic-actions");
+      if (old) old.remove();
+      const actions = document.createElement("div"); actions.id = "av-diagnostic-actions"; actions.className = "btn-row";
+      const retry = document.createElement("button"); retry.className = "sec-btn"; retry.textContent = "Reintentar lectura";
+      retry.onclick = async () => { modal.classList.remove("open"); await refreshAevoraStars(); if (starsLoadState !== "ready" || !stars.length) showConnectionDiagnostic(); };
+      const copy = document.createElement("button"); copy.className = "sec-btn"; copy.textContent = "Copiar diagnóstico";
+      copy.onclick = async () => { try { await navigator.clipboard.writeText(info.textContent); copy.textContent = "Copiado"; } catch { window.prompt("Copia el diagnóstico:", info.textContent); } };
+      actions.append(retry, copy); card.append(actions); modal.classList.add("open");
+    }
+    document.getElementById("av-retry-stars").onclick = showConnectionDiagnostic;
+    document.getElementById("info-modal").querySelector("[data-close]").addEventListener("click", () => document.getElementById("av-diagnostic-actions")?.remove());
+    for (const id of ["terms-btn", "report-btn"]) document.getElementById(id).addEventListener("click", () => document.getElementById("av-diagnostic-actions")?.remove());
     // Carga el contenido compartido de la galaxia desde PostgreSQL.
 
 
@@ -852,6 +1043,10 @@
             document.getElementById("f-promise").focus();
             return actions.reject();
           }
+          if(!phase2Schema){statusEl.textContent="La actualización de Supabase aún no está lista. No se iniciará ningún pago.";return actions.reject();}
+          const name=document.getElementById("f-star-name"), email=document.getElementById("f-email");
+          if(!name.value.trim()||!email.value.trim()||!email.checkValidity()){statusEl.textContent="Indica el nombre y un correo de respaldo válido.";(!name.value.trim()?name:email).focus();return actions.reject();}
+          if(window.AevoraCheckout.pending()){statusEl.textContent="Resuelve la compra pendiente desde Mi universo antes de iniciar otra.";return actions.reject();}
           statusEl.textContent = "Preparando pago seguro...";
           return actions.resolve();
         },
@@ -865,9 +1060,10 @@
             body: JSON.stringify({ star: getStarFormPayload() })
           });
           const result = await response.json();
-          if (!response.ok || !result.id) {
+          if (!response.ok || !result.id || !result.checkoutToken) {
             throw new Error(result.error || "No fue posible crear la orden de PayPal.");
           }
+          window.AevoraCheckout.store(result.id,result.checkoutToken);
           statusEl.textContent = "Orden creada. Continúa con el pago seguro de PayPal.";
           return result.id;
         },
@@ -879,7 +1075,7 @@
               "Content-Type": "application/json",
               "apikey": SUPABASE_ANON_KEY
             },
-            body: JSON.stringify({ orderId: data.orderID })
+            body: JSON.stringify({ orderId: data.orderID, checkoutToken: window.AevoraCheckout.token(data.orderID) })
           });
           const result = await response.json();
           if (!response.ok || !result.success || !result.star) {
@@ -887,9 +1083,11 @@
           }
 
           createStarAfterPayPalPayment(result.star);
+          window.AevoraCheckout.issued(result);
           statusEl.textContent = "Pago confirmado. ¡Tu estrella está encendida!";
         },
         onCancel() {
+          window.AevoraCheckout.cancel();
           statusEl.textContent = "Pago cancelado. Tu estrella no se ha encendido.";
         },
         onError(err) {
@@ -975,68 +1173,8 @@
       c.restore();
     }
 
-    function frame(t = 0) {
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      ctx.clearRect(0, 0, w, h);
-
-      for (const dot of starfield) {
-        const sx = ((dot.x + panX * 0.3) % w + w) % w;
-        const sy = ((dot.y + panY * 0.3) % h + h) % h;
-        ctx.fillStyle = `rgba(225, 236, 255, ${dot.a})`;
-        ctx.beginPath();
-        ctx.arc(sx, sy, dot.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      for (const s of stars) {
-        s.wx += s.speed * 0.75;
-        s.wy += s.speed * 0.38;
-        if (s.wx > 950) s.wx = -950;
-        if (s.wy > 580) s.wy = -580;
-
-        const sx = w * 0.5 + s.wx + panX;
-        const sy = h * 0.48 + s.wy + panY;
-        s._sx = sx;
-        s._sy = sy;
-
-        if (sx > -120 && sx < w + 120 && sy > -120 && sy < h + 120) {
-          drawFancyStar(ctx, sx, sy, s, t);
-        }
-      }
-
-      requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
-
-    canvas.addEventListener("pointerdown", (e) => {
-      dragging = true;
-      lastX = e.clientX;
-      lastY = e.clientY;
-      moveAcc = 0;
-      canvas.classList.add("dragging");
-    });
-
-    window.addEventListener("pointermove", (e) => {
-      if (!dragging) return;
-      const dx = e.clientX - lastX;
-      const dy = e.clientY - lastY;
-      moveAcc += Math.hypot(dx, dy);
-      panX += dx;
-      panY += dy;
-      lastX = e.clientX;
-      lastY = e.clientY;
-    });
-
-    window.addEventListener("pointerup", (e) => {
-      if (!dragging) return;
-      dragging = false;
-      canvas.classList.remove("dragging");
-      if (moveAcc < 7) {
-        const picked = stars.find((s) => Math.hypot((s._sx || -999) - e.clientX, (s._sy || -999) - e.clientY) < 26);
-        if (picked) showStar(picked);
-      }
-    });
+    // El bucle de animación y los controles se trasladaron a aevora.js.
+    // Los contratos de pago, lectura remota y creación de estrellas se conservan.
 
     document.getElementById("center-view").onclick = () => {
       panX = 0;
@@ -1047,21 +1185,21 @@
       lang = e.target.value;
       const copy = {
         es: {
-          h: "Arrastra para explorar la Galaxia Éter · Toca una estrella fugaz para leer su promesa",
+          h: "Explora Aevora · Toca una estrella para descubrir su historia",
           c: "Encender mi Estrella ($1 USD)",
           r: "🌙 Lluvia Nocturna",
           er: "☀ Salir de Lluvia Nocturna",
           p: "Buscar Estrella #1, #100.000, De o Para..."
         },
         en: {
-          h: "Drag to explore Ether Galaxy · Tap a shooting star to read its promise",
+          h: "Drag to explore Aevora Galaxy · Tap a shooting star to read its promise",
           c: "Light my Star ($1 USD)",
           r: "🌙 Night Rain",
           er: "☀ Exit Night Rain",
           p: "Search Star #1, #100.000, From or To..."
         },
         pt: {
-          h: "Arraste para explorar a Galáxia Éter · Toque uma estrela cadente para ler a promessa",
+          h: "Arraste para explorar a Galáxia Aevora · Toque uma estrela cadente para ler a promessa",
           c: "Acender minha Estrela ($1 USD)",
           r: "🌙 Chuva Noturna",
           er: "☀ Sair da Chuva Noturna",
@@ -1093,13 +1231,14 @@
       const hits = stars.filter((s) =>
         String(s.number).includes(q) ||
         fmt(s.number).toLowerCase().includes(q) ||
+        s.name.toLowerCase().includes(q) ||
         s.from.toLowerCase().includes(q) ||
         s.to.toLowerCase().includes(q) ||
         s.promise.toLowerCase().includes(q)
       ).slice(0, 7);
 
       sDd.innerHTML = hits.length
-        ? hits.map((h) => `<div class="search-row" data-n="${h.number}"><span><strong>Estrella #${fmt(h.number)}</strong> · ${escapeHTML(h.from)} → ${escapeHTML(h.to)}</span><span style="color:var(--gold);">Abrir</span></div>`).join("")
+        ? hits.map((h) => `<div class="search-row" data-n="${h.number}"><span><strong>Estrella #${fmt(h.number)}</strong> · ${h.name?escapeHTML(h.name)+" · ":""}${escapeHTML(h.from)} → ${escapeHTML(h.to)}</span><span style="color:var(--gold);">Abrir</span></div>`).join("")
         : `<div class="search-row"><span>Sin resultados</span></div>`;
       sDd.classList.add("open");
     });
@@ -1123,7 +1262,7 @@
     document.getElementById("terms-btn").onclick = () => {
       document.getElementById("info-title").textContent = "Términos y Soporte — Estrellas Virtuales";
       document.getElementById("info-text").textContent =
-        "Espacio conmemorativo de promesas en la Galaxia Éter 2026. No se permite contenido ofensivo ni spam. Pagos gestionados por PayPal bajo el nombre comercial Estrellas Virtuales.";
+        "Espacio conmemorativo de promesas en la Galaxia Aevora. No se permite contenido ofensivo ni spam. Pagos gestionados por PayPal bajo el nombre comercial Estrellas Virtuales.";
       document.getElementById("info-modal").classList.add("open");
     };
 
@@ -1176,7 +1315,7 @@
 
     function showStar(s) {
       currentStar = s;
-      document.getElementById("d-title").textContent = `Estrella #${fmt(s.number)}`;
+      document.getElementById("d-title").textContent = `Estrella #${fmt(s.number)}${s.name?" · "+s.name:""}`;
       document.getElementById("d-people").textContent = `De: ${s.from}  →  Para: ${s.to}`;
       document.getElementById("d-promise").textContent = `“${s.promise}”`;
       document.getElementById("d-date").textContent = s.reminder ? `Recordatorio: ${s.reminder}` : "Sin fecha fija";
@@ -1184,12 +1323,8 @@
       document.getElementById("detail-modal").classList.add("open");
     }
 
-    document.getElementById("d-light-btn").onclick = () => {
-      if (!currentStar) return;
-      currentStar.likes = (currentStar.likes || 0) + 1;
-      document.getElementById("d-likes").textContent = currentStar.likes;
-      persist();
-    };
+    // El contador se actualiza únicamente con la respuesta del backend.
+    document.getElementById("d-light-btn").onclick = null;
 
     document.getElementById("d-copy-btn").onclick = () => {
       if (!currentStar) return;
@@ -1198,22 +1333,384 @@
       notify(`Enlace de Estrella #${fmt(currentStar.number)} copiado`);
     };
 
-    (async () => {
-      try { await loadRemoteStars(); } catch (error) {
-        console.error("Error al cargar estrellas:", error);
-        starsLoadState = "error";
-        persist();
-        notify("No se pudieron cargar las estrellas. Recarga la página.");
-      }
-      const targetNum = new URLSearchParams(window.location.search).get("estrella");
-      if (!targetNum) return;
-      const found = stars.find((s) => String(s.number) === String(targetNum));
-      if (found) {
-        panX = -found.wx;
-        panY = -found.wy;
-        showStar(found);
-      }
-    })();
+    // Arranque de la lectura independiente del checkout, audio y motor visual.
+    void refreshAevoraStars();
+    window.addEventListener("online", () => { if (starsLoadState === "error") void refreshAevoraStars(); });
   </script>
+  <script>
+/* Galaxia Aevora — Fase 1
+ * Capa de experiencia local. No escribe en Supabase ni toca PayPal.
+ * Usa las variables públicas del script clásico original: stars, canvas, ctx,
+ * panX, panY, currentStar, showStar, drawFancyStar y fmt.
+ */
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const TAU = Math.PI * 2, clamp = (n,a,b) => Math.max(a,Math.min(b,n));
+  const lerp = (a,b,t) => a+(b-a)*t;
+  const smooth = (a,b,x) => {const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
+  const rand=(a,b)=>a+Math.random()*(b-a), wrap=(x,n)=>((x%n)+n)%n;
+  const validColor = s => /^#[0-9a-f]{6}$/i.test(s||'') ? s : '#ffd99c';
+  const motionReduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const S={mode:'sky',follow:null,zoom:1,zoomTarget:1,quality:'auto',last:0,clock:0,activeAt:performance.now(),keys:new Set(),pointers:new Map(),pinch:null,guest:null,rest:false,items:[],waves:[],sparks:[],history:[],nextPulse:0,nextPass:0,visible:[],counts:{},found:new Set(),skin:'origin',preview:false};
+  const resources=[{id:'dust',name:'Polvo estelar',icon:'✧',color:'#f4d58b'},{id:'light',name:'Fragmentos de luz',icon:'✦',color:'#a8dcff'},{id:'crystal',name:'Cristales cósmicos',icon:'◇',color:'#c2a6ff'},{id:'seed',name:'Semillas de esperanza',icon:'❧',color:'#9de7bc'},{id:'echo',name:'Ecos celestiales',icon:'◎',color:'#f2acd9'},{id:'pearl',name:'Perlas lunares',icon:'●',color:'#e3eafa'}];
+  const skins=[
+    ['origin','Origen','✦','#ffd99c',null,0,'Luz original personalizable'],['moon','Lágrima lunar','☾','#c5e3ff','pearl',3,'Media luna plateada'],['heart','Corazón astral','♥','#ffa7cf','light',4,'Núcleo y estela de corazones'],['phoenix','Fénix solar','✺','#ff9a52','dust',6,'Llamas suaves y chispas'],['crystal','Cristal eterno','❄','#bcb4ff','crystal',5,'Prismas facetados'],['emerald','Esmeralda viva','❀','#9df1bf','seed',6,'Pétalos y hojas'],['eclipse','Eclipse','◉','#efc193','pearl',8,'Núcleo oscuro y corona'],['aurora','Aurora','≈','#8ff0dc','echo',7,'Cintas ondulantes'],['storm','Tempestad','ϟ','#a7bdff','light',12,'Ramificaciones eléctricas suaves'],['seraph','Serafín','♢','#fff1ce','seed',14,'Alas de luz'],['singularity','Singularidad','◎','#ce9fff','crystal',14,'Disco y órbitas profundas'],['genesis','Génesis','✷','#fff4da','all',1,'Arcoíris, estelas múltiples y constelaciones']
+  ].map(([id,name,icon,color,resource,need,desc])=>({id,name,icon,color,resource,need,desc}));
+  const unlocked=k=>!k.resource || (k.resource==='all' ? skins.slice(0,-1).every(unlocked)&&S.found.size>=3 : (S.counts[k.resource]||0)>=k.need);
+  function toast(msg){$('av-toast').textContent=msg;$('av-toast').classList.add('visible');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('av-toast').classList.remove('visible'),2800);}
+  function open(id){$(id).classList.add('open');S.keys.clear();}
+  function close(id){$(id).classList.remove('open');}
+  const modalOpen=()=>!!document.querySelector('.modal-bg.open');
+  const isGuest=()=>S.mode==='voyage';
+  function touchActivity(){S.activeAt=performance.now();document.body.classList.remove('av-idle');}
+  function w2s(x,y){return [innerWidth/2+(x+panX)*S.zoom,innerHeight*.48+(y+panY)*S.zoom];}
+  function screenWorld(x,y){return [(x-innerWidth/2)/S.zoom-panX,(y-innerHeight*.48)/S.zoom-panY];}
+  function zoomTo(n,x=innerWidth/2,y=innerHeight*.48){const z=clamp(n,.45,2.8);if(S.mode==='sky'){const [wx,wy]=screenWorld(x,y);panX=(x-innerWidth/2)/z-wx;panY=(y-innerHeight*.48)/z-wy;S.zoom=z;}S.zoomTarget=z;touchActivity();}
+  function quality(){return S.quality==='auto'?(innerWidth<650?'low':'high'):S.quality;}
+  // Audio original generado por síntesis. No depende de pistas externas.
+  const audio={ac:null,master:null,music:null,fx:null,voices:[],on:false,scene:'dream',timer:null,
+    async toggle(){if(this.on){this.stop();return;} try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('Audio no disponible');if(!this.ac){this.ac=new AC();this.master=this.ac.createGain();this.music=this.ac.createGain();this.fx=this.ac.createGain();this.music.connect(this.master);this.fx.connect(this.master);this.master.connect(this.ac.destination);}await this.ac.resume();this.on=true;this.master.gain.setTargetAtTime(.55,this.ac.currentTime,.15);this.vol();this.startPad();$('av-sound-toggle').textContent='Silenciar sonido';$('av-audio-open').textContent='♫ Sonido';}catch(e){toast('Este navegador no pudo activar el sonido.');}},
+    vol(){if(!this.ac)return;const t=this.ac.currentTime;this.music.gain.setTargetAtTime(Number($('av-music-volume').value)/100*.33,t,.1);this.fx.gain.setTargetAtTime(Number($('av-fx-volume').value)/100*.32,t,.1);},
+    startPad(){this.endPad();if(!this.on||this.scene==='quiet')return;const now=this.ac.currentTime;const notes=this.scene==='deep'?[65.406,98,130.813,164.814]:[130.813,196,261.626,329.628,391.995];notes.forEach((f,i)=>{const o=this.ac.createOscillator(),g=this.ac.createGain(),l=this.ac.createOscillator(),lg=this.ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(.075/(1+i*.23),now+2.5);l.frequency.value=.045+i*.012;lg.gain.value=.012;l.connect(lg);lg.connect(g.gain);o.connect(g);g.connect(this.music);o.start();l.start();this.voices.push({o,g,l});});this.chime(523,.12,this.music);this.timer=setInterval(()=>{if(this.on&&!document.hidden)this.chime([261.63,329.63,392,523.25,659.25][Math.floor(rand(0,5))],.1,this.music,2.8);},6500);},
+    endPad(){clearInterval(this.timer);if(!this.ac)return;const t=this.ac.currentTime;for(const {o,g,l} of this.voices){g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(0,t,.15);o.stop(t+.8);l.stop(t+.8);}this.voices=[];},
+    stop(){this.on=false;this.endPad();if(this.ac)this.master.gain.setTargetAtTime(0,this.ac.currentTime,.15);$('av-sound-toggle').textContent='Activar sonido';$('av-audio-open').textContent='♫ Audio';},
+    chime(f=660,amp=.18,target=this.fx,duration=.8){if(!this.on||!this.ac||!target||document.hidden)return;const t=this.ac.currentTime,o=this.ac.createOscillator(),g=this.ac.createGain();o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.98,t+duration);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.001,amp),t+.07);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g);g.connect(target);o.start(t);o.stop(t+duration+.02);}
+  };
+  function glow(c,x,y,r,color,alpha=.55){const g=c.createRadialGradient(x,y,0,x,y,Math.max(1,r));g.addColorStop(0,`${color}${Math.round(clamp(alpha,0,1)*255).toString(16).padStart(2,'0')}`);g.addColorStop(.27,color+'30');g.addColorStop(1,color+'00');c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2);}
+  function line(c,points,col,width=1){if(points.length<2)return;c.strokeStyle=col;c.lineWidth=width;c.lineCap='round';c.lineJoin='round';c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();}
+  function starShape(c,pts,r,inner,color,rotation=0){c.fillStyle=color;c.beginPath();for(let i=0;i<pts*2;i++){const a=i*Math.PI/pts+rotation,r0=i%2?r*inner:r;const x=Math.cos(a)*r0,y=Math.sin(a)*r0;i?c.lineTo(x,y):c.moveTo(x,y);}c.closePath();c.fill();}
+  function orbit(c,r,ry,a,col,width=1){c.strokeStyle=col;c.lineWidth=width;c.beginPath();c.ellipse(0,0,r,ry,a,0,TAU);c.stroke();}
+  function particle(c,x,y,r,color){c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,TAU);c.fill();}
+  function heart(c,r,col){c.fillStyle=col;c.beginPath();c.moveTo(0,r*.8);c.bezierCurveTo(-r*1.65,-r*.2,-r*.8,-r*1.2,0,-r*.45);c.bezierCurveTo(r*.8,-r*1.2,r*1.65,-r*.2,0,r*.8);c.fill();}
+  const STAR_VISUAL_SCALE = .70; // Tamaño visual relativo a la versión 1.12.
+  // Estela compartida: una cinta de luz cónica, con borde difuso y polvo estelar.
+  // Los puntos se ordenan del extremo lejano al núcleo. La longitud se mide en pantalla.
+  function trimTrail(points, maxLength){
+    if(points.length<2)return points;
+    const out=[points[points.length-1]]; let remaining=maxLength;
+    for(let i=points.length-2;i>=0&&remaining>0;i--){
+      const prev=out[out.length-1],p=points[i],d=Math.hypot(p[0]-prev[0],p[1]-prev[1]);
+      if(d<.08)continue;
+      if(d>remaining){out.push([lerp(prev[0],p[0],remaining/d),lerp(prev[1],p[1],remaining/d)]);break;}
+      out.push(p);remaining-=d;
+    }
+    return out.reverse();
+  }
+  function drawCometTail(c,points,z,col,style,t,brightness){
+    if(points.length<2)return;
+    const maxLength=Math.max(82*STAR_VISUAL_SCALE,Math.min(230*STAR_VISUAL_SCALE,155*z));
+    const path=trimTrail(points,maxLength),n=path.length;
+    if(n<2)return;
+    const tail=path[0],head=path[n-1];
+    const distances=[0];for(let i=1;i<n;i++)distances.push(distances[i-1]+Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]));
+    const length=distances[n-1];if(length<2)return;
+    const rainbow=style==='genesis'||style==='aurora';
+    const normals=path.map((p,i)=>{const a=path[Math.max(0,i-1)],b=path[Math.min(n-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1;return [-dy/d,dx/d];});
+    const fade=clamp(length/(32*z),0,1);
+    c.save();c.globalCompositeOperation='screen';const baseAlpha=c.globalAlpha;
+    // Varias cintas translúcidas crean volumen sin una línea dura de ancho constante.
+    for(const layer of [{w:28,o:.035},{w:22,o:.075},{w:16,o:.13},{w:11,o:.23},{w:6.5,o:.43},{w:3.2,o:.84}]){
+      const g=c.createLinearGradient(tail[0],tail[1],head[0]+.001,head[1]+.001);
+      g.addColorStop(0,col+'00');g.addColorStop(.14,col+'05');
+      g.addColorStop(.42,rainbow?'#b4aaff55':col+'36');g.addColorStop(.73,rainbow?'#9eeaffb0':col+'a8');
+      g.addColorStop(.94,layer.w<7?'#fff8ed':col);g.addColorStop(1,layer.w<7?'#fff8ee':col+'90');
+      const edge=(i,side)=>{const u=distances[i]/length;const w=layer.w*z*.70*Math.pow(u,.95)*(1-.70*Math.pow(u,5))*fade;return [path[i][0]+normals[i][0]*w*side,path[i][1]+normals[i][1]*w*side];};
+      c.globalAlpha=baseAlpha*layer.o*brightness*.88;c.fillStyle=g;c.beginPath();c.moveTo(...tail);
+      for(let i=1;i<n;i++)c.lineTo(...edge(i,1));
+      for(let i=n-1;i>0;i--)c.lineTo(...edge(i,-1));c.closePath();c.fill();
+    }
+    // Puntos pequeños dispersos, no un rosario de círculos sobre el eje.
+    const count=quality()==='low'?9:19;
+    for(let j=0;j<count;j++){
+      const u=(j+.6)/count,goal=u*length;let i=1;while(i<n-1&&distances[i]<goal)i++;
+      const f=(goal-distances[i-1])/Math.max(.001,distances[i]-distances[i-1]);
+      const px=lerp(path[i-1][0],path[i][0],f),py=lerp(path[i-1][1],path[i][1],f);
+      const offset=Math.sin(j*2.399+head[0]*.006)*z*(3.5+9*u);
+      c.globalAlpha=baseAlpha*brightness*(.13+.45*u)*fade;
+      const color=rainbow?`hsl(${(j*47+t*.015)%360},85%,78%)`:(j%3===0?'#fff5db':col);
+      particle(c,px+normals[i][0]*offset,py+normals[i][1]*offset,(.35+((j*7)%5)*.19)*z,color);
+    }
+    c.restore();
+  }
+  // Luz del núcleo compartida: corona difusa, destellos cónicos y respiración lenta.
+  function starCorona(c,col,t,phase,brightness,style){
+    const breath=motionReduced.matches?1:.94+.06*Math.sin(t*.0016+phase);
+    const radius=(style==='genesis'?65:38)*breath;
+    c.save();c.globalCompositeOperation='screen';const base=c.globalAlpha;
+    const halo=c.createRadialGradient(0,0,0,0,0,radius);
+    halo.addColorStop(0,col+'db');halo.addColorStop(.15,col+'80');
+    halo.addColorStop(.36,col+'31');halo.addColorStop(.65,col+'0e');halo.addColorStop(1,col+'00');
+    c.globalAlpha=base*brightness;c.fillStyle=halo;c.fillRect(-radius,-radius,2*radius,2*radius);
+    const dark=style==='eclipse'||style==='singularity';
+    if(!dark){
+      c.rotate(phase*.24+(motionReduced.matches?0:t*.00012));
+      for(let j=0;j<8;j++){
+        const main=j%2===0,reach=(main?(j%4===0?27:23):15)*breath;
+        const width=main?2.2:1.15;
+        c.save();c.rotate(j*Math.PI/4);
+        const ray=c.createLinearGradient(0,0,reach,0);
+        ray.addColorStop(0,'#fffdf3e8');ray.addColorStop(.28,'#fff8e8a0');ray.addColorStop(.62,col+'65');ray.addColorStop(1,col+'00');
+        c.globalAlpha=base*brightness*(main?.92:.52);c.fillStyle=ray;
+        c.beginPath();c.moveTo(0,-width);c.quadraticCurveTo(reach*.40,-width*.45,reach,0);c.quadraticCurveTo(reach*.40,width*.45,0,width);c.closePath();c.fill();c.restore();
+      }
+    }
+    c.restore();
+  }
+  // Un único renderer para la galaxia, el viaje y la vista previa.
+  function renderStar(c,x,y,s,t,options={}){
+    const z=(options.scale||1)*STAR_VISUAL_SCALE,alpha=options.alpha??1;if(alpha<.012)return;
+    const k=skins.find(k=>k.id===options.skin)||skins[0],style=k.id;
+    const col=style==='origin'?validColor(s.color):k.color,spin=motionReduced.matches?0:t*.00045;
+    const r=11.5,brightness=clamp(options.brightness??.8,.3,1);
+    const path=options.trail||Array.from({length:19},(_,i)=>{const u=i/18;return [x-(1-u)*85*z,y+(1-u)*24*z+Math.sin(u*Math.PI)*5*z];});
+    c.save();c.globalAlpha*=alpha;
+    drawCometTail(c,path,z,col,style,t,brightness);
+    c.translate(x,y);c.scale(z,z);starCorona(c,col,t,s.rot||0,brightness,style);
+    if(style==='origin'){c.save();c.scale(options.shapeX||1,options.shapeY||1);const core=c.createRadialGradient(0,0,0,0,0,r);core.addColorStop(0,'#fffefa');core.addColorStop(.28,'#fff9ec');core.addColorStop(.57,col);core.addColorStop(1,col+'b8');starShape(c,clamp(Math.round(s.points||8),4,12),r,.32,core,(s.rot||0)+spin);c.restore();if(s.ring!=='none')orbit(c,19,7,spin+(s.orbitTilt||.3),col+'66');if(s.ring==='double')orbit(c,22,6,-spin+.8,'#ffffff45');}
+    else if(style==='moon'){particle(c,0,0,15,col);particle(c,6,-5,13,'#10182d');orbit(c,24,10,-.45,col+'80');}
+    else if(style==='heart'){heart(c,15,col);for(let j=0;j<4;j++){c.save();c.translate(Math.cos(spin+j*TAU/4)*23,Math.sin(spin+j*TAU/4)*23);heart(c,2.3,col);c.restore();}}
+    else if(style==='phoenix'){for(let j=0;j<8;j++){c.save();c.rotate(j*TAU/8+spin);c.fillStyle=j%2?'#ffd98a':'#ff8750';c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(-12,-12,0,-28);c.quadraticCurveTo(1,-12,8,0);c.fill();c.restore();}starShape(c,5,12,.5,'#fff0b0',spin);}
+    else if(style==='crystal'){for(let j=0;j<6;j++){c.save();c.rotate(j*TAU/6+spin);c.fillStyle=col;c.strokeStyle='#f0e7ff';c.lineWidth=.6;c.beginPath();c.moveTo(0,-25);c.lineTo(6,-10);c.lineTo(0,0);c.lineTo(-6,-10);c.closePath();c.fill();c.stroke();c.restore();}}
+    else if(style==='emerald'){for(let j=0;j<6;j++){c.save();c.rotate(j*TAU/6+spin);c.fillStyle=j%2?'#b3ffd4':col;c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(-16,-12,0,-24);c.quadraticCurveTo(16,-12,0,0);c.fill();c.restore();}}
+    else if(style==='eclipse'||style==='singularity'){particle(c,0,0,15,'#090b18');orbit(c,16,16,0,col,2);orbit(c,29,8,-.4+spin*.4,col,2);if(style==='singularity'){orbit(c,30,11,.8-spin*.3,'#d6baffaa',1.5);orbit(c,24,7,1.6,'#9f92ff99',1);}}
+    else if(style==='aurora'||style==='genesis'){for(let j=0;j<(style==='genesis'?6:3);j++){const cc=`hsla(${(j*60+t*.018)%360},90%,76%,.85)`;orbit(c,22+j*3,7+j*1.4,spin+j*.55,cc,style==='genesis'?1.7:1.2);}const g=c.createLinearGradient(-20,-15,20,15);['#ff9bbc','#ffdd98','#9ef5c0','#a6dfff','#d1a5ff'].forEach((v,i)=>g.addColorStop(i/4,v));starShape(c,style==='genesis'?12:8,style==='genesis'?29:19,.22,g,spin);}
+    else if(style==='storm'){for(let j=0;j<6;j++){c.save();c.rotate(j*TAU/6+spin);line(c,[[0,0],[-5,-12],[4,-17],[0,-27]],j%2?'#eef4ff':col,1.8);c.restore();}starShape(c,4,13,.22,col,spin);}
+    else if(style==='seraph'){for(const side of [-1,1])for(let j=0;j<4;j++){c.fillStyle= j%2?'#ffe2a8':col;c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(side*21,-26+j*5,side*(34-j*3),-18+j*8);c.quadraticCurveTo(side*20,12,0,4);c.fill();}orbit(c,13,4,-.2,'#fff0c9');starShape(c,4,13,.22,col,0);}
+    if(style!=='eclipse'&&style!=='singularity'){
+      c.save();c.globalCompositeOperation='screen';const inner=c.createRadialGradient(0,0,0,0,0,10.5);
+      inner.addColorStop(0,'#ffffff');inner.addColorStop(.25,'#fffdf5f0');inner.addColorStop(.58,col+'55');inner.addColorStop(1,col+'00');
+      c.fillStyle=inner;c.fillRect(-11,-11,22,22);c.restore();particle(c,0,0,style==='genesis'?4.5:2.8,'#fffefa');
+    }
+    const n=quality()==='low'?5:style==='genesis'?20:style==='origin'?9:12;
+    for(let j=0;j<n;j++){const a=j*2.399+spin*(j%2?1:-1)+(s.rot||0),rr=15+(j%6)*2.8+(style==='genesis'?6:0);const twinkle=motionReduced.matches?.72:.48+.42*Math.sin(t*.002+j*2.1+(s.rot||0));
+      c.save();c.globalAlpha*=twinkle*brightness;particle(c,Math.cos(a)*rr,Math.sin(a)*rr,.40+(j%3)*.25,style==='genesis'?`hsl(${j*43+t*.02},90%,78%)`:j%3===0?'#fffdf2':col);c.restore();} 
+    c.restore();
+  }
+  drawFancyStar=(c,x,y,s,t)=>renderStar(c,x,y,s,t,{scale:1.05});
+  // Trayectorias independientes; el reinicio ocurre únicamente con opacidad cero.
+  function makePath(s,first=false){
+    const a=rand(0,TAU), small=stars.length<=30;
+    const span=Math.min(innerWidth,innerHeight), len=small?rand(span*.32,span*.70):rand(430,1150);
+    const curve=small?rand(-span*.13,span*.13):rand(-330,330);
+    const ax=small?rand(-innerWidth*.17,innerWidth*.17):first?s.wx:rand(-850,850);
+    const ay=small?rand(-innerHeight*.15,innerHeight*.15):first?s.wy:rand(-490,490);
+    const life=rand(16,34)/clamp((s.speed||1.2)/1.2,.55,2);
+    return {ax,ay,dx:Math.cos(a)*len,dy:Math.sin(a)*len,nx:-Math.sin(a)*curve,ny:Math.cos(a)*curve,life,age:first?life*rand(.28,.62):0,depth:rand(.75,1.25),phase:rand(0,TAU),kind:Math.floor(rand(0,3))};
+  }
+  function pathPos(p,u){const off=p.kind===0?0:p.kind===1?Math.sin(Math.PI*u):Math.sin(TAU*u)*.5;return [p.ax+p.dx*(u-.5)+p.nx*off,p.ay+p.dy*(u-.5)+p.ny*off];}
+  function updateStar(s,dt){if(!s.avPath)s.avPath=makePath(s,true);let p=s.avPath;p.age+=dt*(motionReduced.matches?.35:1);if(p.age>=p.life){s.avPath=p=makePath(s);p.age=0;}const u=clamp(p.age/p.life,0,1);[s.wx,s.wy]=pathPos(p,u);s.avAlpha=smooth(0,.17,u)*(1-smooth(.72,1,u));s.avScale=p.depth*(.42+.65*Math.sin(Math.PI*u));return p;}
+  const field=Array.from({length:420},()=>({x:rand(0,2100),y:rand(0,1450),r:rand(.35,1.5),a:rand(.15,.78),d:rand(.08,.5),ph:rand(0,TAU)}));
+  const nebulae=[{x:0,y:0,c:'#443579',name:'Nebulosa violeta'},{x:850,y:420,c:'#315d73',name:'Mar de luz'},{x:-850,y:-360,c:'#694467',name:'Jardín celeste'},{x:800,y:-680,c:'#3e6b68',name:'Aurora lejana'}];
+  function background(t){const w=innerWidth,h=innerHeight;ctx.fillStyle='#060817';ctx.fillRect(0,0,w,h);for(const n of nebulae){const x=w*.5+wrap(n.x+panX*.23+w*.7,w*1.4)-w*.7,y=h*.5+wrap(n.y+panY*.2+h*.7,h*1.4)-h*.7;const rr=Math.max(w,h)*.66;glow(ctx,x,y,rr,n.c,.22);}const lim=quality()==='low'?220:field.length;for(let i=0;i<lim;i++){const p=field[i],x=wrap(p.x+panX*p.d,w),y=wrap(p.y+panY*p.d,h),a=p.a*(motionReduced.matches?1:.82+.18*Math.sin(t*.0007+p.ph));particle(ctx,x,y,p.r,`rgba(224,232,255,${a})`);}}
+  function label(s,x,y,selected){const name=s.name?`${s.name.slice(0,32)} · #${fmt(s.number)}`:`Estrella #${fmt(s.number)}`;ctx.font='11px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';const width=ctx.measureText(name).width+14;ctx.fillStyle='#080d20dc';ctx.fillRect(x-width/2,y-37,width,18);ctx.fillStyle=selected?'#ffe3b0':'#d9d9ed';ctx.fillText(name,x,y-28);if(selected){ctx.strokeStyle='#e6ce9488';ctx.setLineDash([3,5]);ctx.beginPath();ctx.arc(x,y,25,0,TAU);ctx.stroke();ctx.setLineDash([]);}}
+  function drawPublic(s,t,selected,batchAlpha=1){const p=s.avPath;if(!p)return;const [x,y]=w2s(s.wx,s.wy),a=selected?Math.max(.55,s.avAlpha||0):(s.avAlpha||0)*batchAlpha;s._sx=x;s._sy=y;const scale=clamp(s.avScale*S.zoom,.35,2.25);if(x<-180||y<-180||x>innerWidth+180||y>innerHeight+180||a<.025)return;const u=p.age/p.life,trail=[];const length=STAR_VISUAL_SCALE*Math.min(205,Math.max(82,155*scale),Math.min(innerWidth,innerHeight)*.48);const travel=Math.hypot(p.dx,p.dy)*S.zoom;const lookback=Math.min(2.2,length/Math.max(1,travel)*1.22);const samples=quality()==='low'?14:24;for(let j=samples;j>=0;j--){const q=u-lookback*j/samples;trail.push(w2s(...pathPos(p,q)));}const cometTrail=trimTrail(trail,length);const alpha=selected?a: S.follow?a*.63:a;renderStar(ctx,x,y,s,t,{scale,alpha,trail:cometTrail});S.visible.push({s,x,y,r:Math.max(15,21*scale),selected});if(selected||(S.zoom>1.65&&S.visible.length<24&&a>.5))label(s,x,y,selected);if(a>.5&&Math.hypot(x-innerWidth/2,y-innerHeight/2)<80&&t>S.nextPass&&!isGuest()){S.nextPass=t+3200;audio.chime(523+((s.number||0)%5)*44,.045*a);}}
+  function startFollow(s){if(!s)return;if(isGuest())exitGuest();S.follow=s;S.mode='follow';document.body.classList.add('av-follow');document.body.classList.remove('rain-only');close('detail-modal');close('av-favs');S.zoomTarget=Math.max(1.05,S.zoom);refreshHUD();touchActivity();}
+  function stopFollow(){S.follow=null;S.mode='sky';document.body.classList.remove('av-follow');refreshHUD();}
+  function spawnItem(){const g=S.guest,r=resources[Math.floor(rand(0,resources.length))],a=rand(0,TAU),d=rand(80,700);return {x:g.x+Math.cos(a)*d,y:g.y+Math.sin(a)*d,r,ph:rand(0,TAU)};}
+  function startGuest(){if(isGuest())return;stopFollow();document.body.classList.remove('rain-only');S.mode='voyage';S.rest=false;S.keys.clear();if(!S.guest){S.guest={x:-panX,y:-panY,vx:0,vy:0,color:'#ffd99c',points:6,ring:'double',rot:0,orbitTilt:.3};if(!window.AevoraAccount?.owner)resources.forEach(r=>S.counts[r.id]=0);else {const st=window.AevoraAccount.owner;Object.assign(S.guest,{color:st.color,points:st.points,ring:st.ring});}S.items=Array.from({length:70},spawnItem);}S.history=[];S.zoomTarget=1.05;document.body.classList.add('av-voyage');canvas.focus({preventScroll:true});touchActivity();refreshHUD();toast(window.AevoraAccount?.owner?'Viaja con tu estrella · checkpoints cada 100 puntos':'Viaja a tu ritmo · sin registro');}
+  function exitGuest(){if(!isGuest())return;S.mode='sky';S.rest=false;S.keys.clear();S.pointers.clear();S.pinch=null;S.waves=[];S.sparks=[];document.body.classList.remove('av-voyage','av-idle');close('av-legado');refreshHUD();}
+  function total(){return Object.values(S.counts).reduce((a,b)=>a+b,0);}
+  function refreshHUD(){if(isGuest()){$('av-hud-title').textContent=window.AevoraAccount?.owner?'✧ '+(window.AevoraAccount.owner.star_name||'Estrella #'+window.AevoraAccount.owner.number):'✧ Estrella invitada · '+skins.find(k=>k.id===S.skin).name;$('av-hud-sub').textContent=`${total()} puntos · ${window.AevoraAccount?.owner?"Guardados: "+window.AevoraAccount.saved+" · ":""}${S.found.size}/3 regiones · ${S.rest?'Flotando automáticamente':'WASD / flechas · arrastra · Espacio: luz'}`;}else if(S.follow){$('av-hud-title').textContent='Siguiendo Estrella #'+fmt(S.follow.number);$('av-hud-sub').textContent=`${S.follow.from} → ${S.follow.to}`;}$('av-inventory').hidden=!isGuest();$('av-rest').hidden=!isGuest();$('av-stop-follow').hidden=!S.follow;$('av-rest').textContent=S.rest?'Retomar control':'Modo descanso';}
+  function collect(p){const before=new Set(skins.filter(unlocked).map(k=>k.id));S.counts[p.r.id]=(S.counts[p.r.id]||0)+1;for(let j=0;j<9;j++)S.sparks.push({x:p.x,y:p.y,vx:rand(-45,45),vy:rand(-45,45),life:rand(.3,.8),color:p.r.color});audio.chime([523,659,784,587,698,880][resources.indexOf(p.r)],.14);const newSkin=skins.find(k=>unlocked(k)&&!before.has(k.id));if(newSkin)toast('Aspecto desbloqueado · '+newSkin.name);window.AevoraAccount?.onCollect(total(),{...S.counts},[...S.found],S.skin);refreshHUD();}
+  function pulse(){if(!isGuest()||modalOpen()||S.clock<S.nextPulse)return;S.nextPulse=S.clock+1.15;S.waves.push({x:S.guest.x,y:S.guest.y,r:0,hit:new Set()});audio.chime(392,.13,audio.fx,1.4);touchActivity();}
+  function updateGuest(dt,t){const g=S.guest;if(!g)return;let ax=0,ay=0;if(!modalOpen()){ax=(S.keys.has('d')||S.keys.has('arrowright')?1:0)-(S.keys.has('a')||S.keys.has('arrowleft')?1:0);ay=(S.keys.has('s')||S.keys.has('arrowdown')?1:0)-(S.keys.has('w')||S.keys.has('arrowup')?1:0);if(S.pointers.size===1&&!S.pinch){const p=[...S.pointers.values()][0];if(p.moved){ax=clamp((p.x-p.startX)/58,-1,1);ay=clamp((p.y-p.startY)/58,-1,1);}}if(S.rest){ax=Math.cos(t*.00014)*.4;ay=Math.sin(t*.00018)*.4;}}
+    const d=Math.max(1,Math.hypot(ax,ay)),ease=1-Math.exp(-4*dt),speed=motionReduced.matches?90:150;g.vx=lerp(g.vx,ax/d*speed,ease);g.vy=lerp(g.vy,ay/d*speed,ease);g.x+=g.vx*dt;g.y+=g.vy*dt;
+    // Tres zonas de descubrimiento repetibles en un mundo sin bordes.
+    const tileX=Math.floor((g.x+400)/800),tileY=Math.floor((g.y+400)/800),kind=wrap(tileX+2*tileY,3);if((tileX!==0||tileY!==0)&&!S.found.has(kind)){const before=unlocked(skins.at(-1));S.found.add(kind);toast(['Jardín celeste descubierto','Mar de luz descubierto','Aurora lejana descubierta'][kind]);if(!before&&unlocked(skins.at(-1)))toast('Génesis desbloqueada');refreshHUD();}
+    S.items=S.items.filter(p=>{const d=Math.hypot(g.x-p.x,g.y-p.y);if(d<18){collect(p);return false;}return d<1200;});while(S.items.length<70)S.items.push(spawnItem());
+    S.waves=S.waves.filter(a=>{a.r+=165*dt;for(const p of S.items){const d=Math.hypot(p.x-a.x,p.y-a.y);if(d<a.r+16&&!a.hit.has(p)){a.hit.add(p);p.pull=1.2;}}return a.r<220;});for(const p of S.items)if(p.pull>0){p.pull-=dt;const d=Math.hypot(g.x-p.x,g.y-p.y)||1;p.x+=(g.x-p.x)/d*Math.min(d,95*dt);p.y+=(g.y-p.y)/d*Math.min(d,95*dt);}
+    S.sparks=S.sparks.filter(p=>{p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;return p.life>0;});if(!S.history.length||S.clock-S.history.at(-1).at>.035)S.history.push({x:g.x,y:g.y,at:S.clock});S.history=S.history.filter(p=>S.clock-p.at<3.6);
+  }
+  function drawGuest(t){const g=S.guest;for(const p of S.items){const [x,y]=w2s(p.x,p.y);if(x<-30||y<-30||x>innerWidth+30||y>innerHeight+30)continue;const rr=2.2+.45*Math.sin(t*.002+p.ph);glow(ctx,x,y,13,p.r.color,.35);if(p.r.id==='crystal'){ctx.save();ctx.translate(x,y);ctx.rotate(Math.PI/4);ctx.fillStyle=p.r.color;ctx.fillRect(-rr,-rr,rr*2,rr*2);ctx.restore();}else if(p.r.id==='echo'){ctx.strokeStyle=p.r.color;ctx.beginPath();ctx.arc(x,y,4,0,TAU);ctx.stroke();}else particle(ctx,x,y,rr,p.r.color);}
+    for(const a of S.waves){const [x,y]=w2s(a.x,a.y);ctx.strokeStyle=`rgba(225,210,255,${.65*(1-a.r/220)})`;ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(x,y,a.r*S.zoom,0,TAU);ctx.stroke();}for(const p of S.sparks){const [x,y]=w2s(p.x,p.y);ctx.globalAlpha=clamp(p.life,0,1);particle(ctx,x,y,1.5,p.color);}ctx.globalAlpha=1;
+    const [x,y]=w2s(g.x,g.y);const tail=Number($('av-guest-tail').value)/100;const trail=S.history.filter(p=>S.clock-p.at<tail).map(p=>w2s(p.x,p.y));trail.push([x,y]);const scale=clamp(S.zoom,.35,2.25);renderStar(ctx,x,y,g,t,{scale,skin:S.skin,trail:trimTrail(trail,STAR_VISUAL_SCALE*Math.min(230,155*scale*tail/2.1)),brightness:Number($('av-guest-bright').value)/100,shapeX:Number($('av-guest-x').value)/100,shapeY:Number($('av-guest-y').value)/100});}
+  // Un único bucle de renderizado de la galaxia; el mini editor original se mantiene.
+  function frame(t){const dt=S.last?clamp((t-S.last)/1000,0,.045):.016;S.last=t;S.clock+=dt;S.zoom=lerp(S.zoom,S.zoomTarget,1-Math.exp(-8*dt));if(isGuest())updateGuest(dt,t);
+    // Todos los registros siguen existiendo, pero limitamos el trabajo de animación y dibujo.
+    // La paginación de lectura existente queda intacta; paginación de consulta espacial es fase 2.
+    const cap=quality()==='low'?240:600;
+    const n=stars.length, batch=Math.floor(S.clock/45), start=n>cap?(batch*cap)%n:0;
+    const list=n<=cap?stars:Array.from({length:cap},(_,i)=>stars[(start+i)%n]);
+    // Desvanecer el grupo antes de rotarlo y reaparecer sin saltos visuales.
+    const phase=S.clock%45, batchAlpha=n<=cap?1:smooth(0,1.8,phase)*(1-smooth(43.2,45,phase));
+    for(const s of list)updateStar(s,dt);if(S.follow&&!list.includes(S.follow))updateStar(S.follow,dt);
+    const target=isGuest()?S.guest:S.follow;if(target){const tx=-(isGuest()?target.x:target.wx),ty=-(isGuest()?target.y:target.wy),k=motionReduced.matches?1:1-Math.exp(-4.7*dt);panX=lerp(panX,tx,k);panY=lerp(panY,ty,k);}background(t);S.visible=[];for(const s of list)if(s!==S.follow)drawPublic(s,t,false,batchAlpha);if(S.follow)drawPublic(S.follow,t,true);if(isGuest()){drawGuest(t);document.body.classList.toggle('av-idle',performance.now()-S.activeAt>4500&&!modalOpen());}requestAnimationFrame(frame);}
+  // Controles de puntero y teclado; zoom anclado al cursor y pellizco.
+  canvas.addEventListener('pointerdown',e=>{if(e.button!==0&&e.pointerType==='mouse')return;canvas.focus({preventScroll:true});touchActivity();canvas.setPointerCapture?.(e.pointerId);S.pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY,moved:false});if(S.pointers.size===2){const [a,b]=[...S.pointers.values()];S.pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z:S.zoom};S.pointers.forEach(p=>p.moved=true);}canvas.classList.add('dragging');});
+  canvas.addEventListener('pointermove',e=>{const p=S.pointers.get(e.pointerId);if(!p)return;touchActivity();const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;if(Math.hypot(p.x-p.startX,p.y-p.startY)>5)p.moved=true;if(S.pointers.size===2&&S.pinch){const [a,b]=[...S.pointers.values()];zoomTo(S.pinch.z*Math.hypot(a.x-b.x,a.y-b.y)/Math.max(10,S.pinch.d),(a.x+b.x)/2,(a.y+b.y)/2);return;}if(!isGuest()&&p.moved){if(S.follow)stopFollow();panX+=dx/S.zoom;panY+=dy/S.zoom;}});
+  function endPointer(e,cancel=false){const p=S.pointers.get(e.pointerId);if(!p)return;const wasPinch=!!S.pinch;S.pointers.delete(e.pointerId);if(S.pointers.size<2){S.pinch=null;S.pointers.forEach(p=>{p.startX=p.x;p.startY=p.y;p.moved=true;});}if(!S.pointers.size)canvas.classList.remove('dragging');if(cancel||wasPinch||p.moved||isGuest())return;const hits=S.visible.filter(o=>Math.hypot(o.x-e.clientX,o.y-e.clientY)<o.r).sort((a,b)=>Number(b.selected)-Number(a.selected)||Math.hypot(a.x-e.clientX,a.y-e.clientY)-Math.hypot(b.x-e.clientX,b.y-e.clientY));if(hits.length)showStar(hits[0].s);}
+  canvas.addEventListener('pointerup',e=>endPointer(e));canvas.addEventListener('pointercancel',e=>endPointer(e,true));canvas.addEventListener('lostpointercapture',e=>endPointer(e,true));canvas.addEventListener('wheel',e=>{e.preventDefault();zoomTo(S.zoomTarget*Math.exp(-e.deltaY*.0012),e.clientX,e.clientY);},{passive:false});
+  window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k==='escape'){const m=document.querySelector('.modal-bg.open');if(m){if(m.id==='av-purchase-key')return;m.classList.remove('open');return;}if(isGuest())exitGuest();else if(S.follow)stopFollow();else document.body.classList.remove('rain-only');return;}if(!isGuest()||modalOpen()||e.target.closest?.('input,textarea,select,[contenteditable]')||((k===' ')&&e.target.closest?.('button')))return;if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright',' '].includes(k)){e.preventDefault();touchActivity();if(k===' '&&!e.repeat)pulse();else S.keys.add(k);}});window.addEventListener('keyup',e=>S.keys.delete(e.key.toLowerCase()));window.addEventListener('blur',()=>{S.keys.clear();S.pointers.clear();S.pinch=null;});document.addEventListener('visibilitychange',()=>{if(document.hidden){S.keys.clear();S.pointers.clear();S.pinch=null;if(audio.ac&&audio.on)audio.ac.suspend().catch(()=>{});}else if(audio.ac&&audio.on)audio.ac.resume().catch(()=>{});});
+  // Favoritos locales: no acreditan propiedad, no envían datos.
+  function favs(){try{const v=JSON.parse(localStorage.getItem('aevora:favs:v1')||'[]');return Array.isArray(v)?v.filter(n=>Number.isInteger(n)):[];}catch{return [];}}
+  function toggleFav(s){const a=favs(),n=s.number,has=a.includes(n);try{localStorage.setItem('aevora:favs:v1',JSON.stringify(has?a.filter(x=>x!==n):[...a,n]));$('av-save-star').textContent=has?'♡ Guardar':'♥ Guardada';toast(has?'Favorito retirado':'Estrella guardada en este navegador');}catch{toast('El navegador no permite guardar favoritos.');}}
+  function showFavs(){const root=$('av-favs-list');root.replaceChildren();const arr=favs();if(!arr.length){const p=document.createElement('p');p.className='av-muted';p.textContent='Aún no tienes favoritas. Abre una estrella y selecciona Guardar.';root.append(p);}for(const n of arr){const row=document.createElement('div');row.className='av-row';const b=document.createElement('button');b.className='av-btn';b.style.flex='1';b.textContent='Seguir Estrella #'+fmt(n);b.onclick=()=>{const s=stars.find(s=>s.number===n);if(s)startFollow(s);else toast('Estrella no disponible en la lista actual.');};const del=document.createElement('button');del.className='av-btn';del.textContent='Quitar';del.onclick=()=>{try{localStorage.setItem('aevora:favs:v1',JSON.stringify(favs().filter(x=>x!==n)));showFavs();}catch{toast('No se pudo guardar.');}};row.append(b,del);root.append(row);}open('av-favs');}
+  function showInventory(){$('av-legado-progress').textContent=window.AevoraAccount?.owner?`${total()} puntos · ${window.AevoraAccount.saved} guardados · próximo checkpoint cada 100 puntos.`:`Viaje de invitado · ${total()} puntos, sin guardado en la nube.`;const res=$('av-resources'),cat=$('av-skins');res.replaceChildren();cat.replaceChildren();for(const r of resources){const e=document.createElement('div');e.className='av-resource';const strong=document.createElement('strong');strong.style.color=r.color;strong.textContent=r.icon+' '+(S.counts[r.id]||0);const sm=document.createElement('small');sm.textContent=r.name;e.append(strong,sm);res.append(e);}for(const k of skins){const b=document.createElement('button');b.className='av-btn av-skin';b.setAttribute('aria-pressed',String(S.skin===k.id));b.setAttribute('aria-disabled',String(!unlocked(k)));const icon=document.createElement('span');icon.className='av-skin-icon';icon.style.color=k.color;icon.textContent=k.icon;const txt=document.createElement('span');txt.textContent=k.name;const small=document.createElement('small');small.textContent=k.desc+' · '+(unlocked(k)?'Disponible':k.resource==='all'?'Todos los aspectos + 3 regiones':`${S.counts[k.resource]||0}/${k.need} ${resources.find(r=>r.id===k.resource).name}`);txt.append(small);b.append(icon,txt);b.onclick=()=>{if(!unlocked(k)){toast('Sigue explorando para descubrir este aspecto.');return;}S.skin=k.id;refreshHUD();showInventory();audio.chime(784,.12);};cat.append(b);}open('av-legado');}
+  const originalShow=showStar;showStar=function(s){originalShow(s);$('av-save-star').textContent=favs().includes(s.number)?'♥ Guardada':'♡ Guardar';audio.chime(523,.07);};
+  $('av-follow-star').onclick=()=>startFollow(currentStar);$('av-save-star').onclick=()=>{if(currentStar)toggleFav(currentStar);};
+  // Canal provisional de soporte: no autentica ni registra votos en Supabase.
+  const REPORT_EMAIL = 'estrellasvirtualesweb@gmail.com';
+  let reportStarNumber = null;
+  function updateReportLink() {
+    const target = reportStarNumber === null ? 'Denuncia general' : 'Estrella #' + reportStarNumber;
+    const subject = 'Aevora · Denuncia · ' + target;
+    const details = $('av-report-details').value.trim();
+    const body = ['Galaxia Aevora', 'Referencia: ' + target,
+      'Motivo: ' + $('av-report-reason').value,
+      'Detalles: ' + (details || 'Sin detalles adicionales')].join('\r\n');
+    $('av-report-send').href = 'mailto:' + REPORT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  }
+  function openReport(star = null) {
+    reportStarNumber = star ? star.number : null;
+    $('av-report-number').textContent = star ? 'Estrella #' + fmt(star.number) : 'Denuncia general de contenido';
+    $('av-report-reason').selectedIndex = 0;
+    $('av-report-details').value = '';
+    updateReportLink();
+    close('detail-modal'); close('info-modal'); open('av-report');
+  }
+  $('av-report-star').onclick = () => { if (currentStar) openReport(currentStar); };
+  $('report-btn').onclick = () => openReport();
+  $('av-report-reason').addEventListener('change', updateReportLink);
+  $('av-report-details').addEventListener('input', updateReportLink);
+
+  // El contador original de luz era local. Lo aclaramos, sin crear escrituras ficticias.
+  $('d-light-btn').title='Una luz por IP y estrella';$('d-light-btn').onclick=async()=>{if(!currentStar||!window.AevoraAccount)return;const target=currentStar,btn=$('d-light-btn');btn.disabled=true;try{const r=await window.AevoraAccount.vote(target.number);target.likes=Math.max(target.likes,Number(r.light_count));if(currentStar===target)$('d-likes').textContent=target.likes;if(r.added)audio.chime(659,.08);toast(r.added?'✨ Luz enviada':'Ya enviaste luz a esta estrella desde esta red');}catch(e){toast(e.message);}finally{btn.disabled=false;}};
+  $('av-guest-open').onclick=startGuest;$('av-return').onclick=exitGuest;$('av-stop-follow').onclick=stopFollow;$('av-inventory').onclick=showInventory;$('av-rest').onclick=()=>{S.rest=!S.rest;S.keys.clear();refreshHUD();canvas.focus({preventScroll:true});};$('av-pulse').onclick=()=>{pulse();canvas.focus({preventScroll:true});};$('av-favs-open').onclick=showFavs;$('av-audio-open').onclick=()=>open('av-audio');$('av-sound-toggle').onclick=()=>audio.toggle();$('av-music-volume').oninput=()=>audio.vol();$('av-fx-volume').oninput=()=>audio.vol();$('av-soundscape').onchange=e=>{audio.scene=e.target.value;audio.startPad();};$('av-quality').onchange=e=>S.quality=e.target.value;$('av-fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else toast('Pantalla completa no disponible en este navegador.');}catch{toast('No se pudo activar pantalla completa.');}};
+  $('av-in').onclick=()=>zoomTo(S.zoomTarget*1.2);$('av-out').onclick=()=>zoomTo(S.zoomTarget/1.2);$('av-reset').onclick=()=>{if(S.mode==='sky'){panX=panY=0;}zoomTo(1);};$('center-view').onclick=()=>{if(isGuest())exitGuest();stopFollow();panX=panY=0;zoomTo(1);if(stars.length<=30)for(const s of stars)s.avPath=makePath(s,true);};$('rain-toggle').onclick=()=>{stopFollow();document.body.classList.add('rain-only');};
+  $('av-guest-color').oninput=e=>{if(S.guest)S.guest.color=e.target.value;};$('av-guest-points').oninput=e=>{if(S.guest)S.guest.points=Number(e.target.value);};
+  // Las búsquedas existentes se mantienen. Al elegir un resultado o abrir un enlace,
+  // el botón de seguimiento centra la estrella, no solo el mensaje.
+  $('search-dd').addEventListener('click',e=>{const row=e.target.closest('[data-n]');if(!row)return;const s=stars.find(s=>String(s.number)===row.dataset.n);if(s){stopFollow();panX=-s.wx;panY=-s.wy;}});
+  const originalCopy=$('d-copy-btn').onclick;$('d-copy-btn').onclick=async()=>{if(!currentStar)return;const link=new URL(location.href);link.search='';link.hash='';link.searchParams.set('estrella',String(currentStar.number));try{await navigator.clipboard.writeText(link.href);toast('Enlace copiado');}catch{window.prompt('Copia el enlace de la estrella:',link.href);}};
+  // Seguimiento automático para enlaces compartidos; mantiene el detalle visible al llegar.
+  const shared=new URLSearchParams(location.search).get('estrella');
+  if(shared){
+    let opened=false;
+    const openShared=()=>{if(opened)return;const s=stars.find(s=>String(s.number)===shared);if(s){opened=true;startFollow(s);showStar(s);document.removeEventListener('aevora:stars-loaded',openShared);}};
+    document.addEventListener('aevora:stars-loaded',openShared);openShared();
+  }
+  // No se permite enviar datos de correo o nombres nuevos al checkout hasta que
+  // el contrato del backend sea confirmado. El nombre público actual es #número.
+  $('f-date').min=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+  window.AevoraVoyage={
+    restore(progress){if(isGuest())exitGuest();S.guest=null;S.items=[];S.history=[];S.counts={};for(const r of resources)S.counts[r.id]=Number(progress?.resources?.[r.id])||0;S.found=new Set(progress?.regions||[]);S.skin=skins.some(k=>k.id===progress?.skin&&unlocked(k))?progress.skin:'origin';refreshHUD();},
+    start(){close('av-favs');startGuest();},refresh:refreshHUD, total
+  };
+  refreshHUD();requestAnimationFrame(frame);
+})();
+
+</script>
+  <script>
+/* Aevora Phase 2: owner sessions, durable 100-point checkpoints, checkout recovery. */
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const sessionKey='aevora:session:v2', pendingKey='aevora:pending:v2';
+  const read=(storage,k)=>{try{return JSON.parse(window[storage].getItem(k)||'null');}catch{return null;}};
+  const write=(storage,k,value)=>{try{window[storage].setItem(k,JSON.stringify(value));return true;}catch{return false;}};
+  const remove=(storage,k)=>{try{window[storage].removeItem(k);}catch{}};
+  const state = {owner:null,saved:0,token:null,remember:false,queue:[],busy:false,epoch:0,issued:null,checkout:read('sessionStorage',pendingKey),restoring:false};
+  function status(message){$('av-account-status').textContent=message;}
+  async function request(fn,body){
+    const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),20000);
+    try{
+      const res=await fetch(`${SUPABASE_URL}/functions/v1/${fn}`,{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_ANON_KEY},body:JSON.stringify(body),signal:ctl.signal,cache:'no-store'});
+      const data=await res.json().catch(()=>({}));
+      if(!res.ok){const e=new Error(data.error|| (res.status===409?'Checkpoint en conflicto con otro dispositivo.':'No se pudo completar la operación.'));e.status=res.status;e.data=data;throw e;}
+      return data;
+    }catch(e){if(e.name==='AbortError')throw new Error('Tiempo de conexión agotado. Inténtalo de nuevo.');if(e instanceof TypeError)throw new Error('No hay conexión con Supabase.');throw e;}
+    finally{clearTimeout(timer);}
+  }
+  const account=(action,payload={})=>request('aevora-account',{action,...payload});
+  function ui(){
+    $('av-auth-form').hidden=!!state.owner;$('av-owner-panel').hidden=!state.owner;
+    $('av-owner-info').textContent=state.owner?`Estrella #${state.owner.number} · ${state.owner.star_name||'Sin nombre'} · ${state.saved} puntos guardados${state.queue.length?' · '+state.queue.length+' checkpoint(s) pendientes':''}`:'';
+    $('av-checkpoint-retry').disabled=!state.queue.length||state.busy;
+    $('av-recover-purchase').hidden=!state.checkout;
+    $('av-guest-open').textContent=state.owner?'✧ Viajar con mi estrella':'✧ Viaje estelar gratis';
+    window.AevoraVoyage.refresh();
+  }
+  function hydrate(data,token,remember){
+    if(!data.star||!data.progress||!token)throw new Error('No se pudo cargar la cuenta.');
+    state.epoch++;state.owner=data.star;state.token=token;state.remember=remember;state.saved=Number(data.progress.voyage_points)||0;state.queue=[];state.busy=false;
+    window.AevoraVoyage.restore(data.progress);
+    remove('sessionStorage',sessionKey);remove('localStorage',sessionKey);
+    const stored=write(remember?'localStorage':'sessionStorage',sessionKey,{token});
+    ui();status(stored?`Sesión iniciada · checkpoint ${state.saved}.`:'Sesión iniciada. Este navegador no permite recordarla.');
+  }
+  function clearSession(message){
+    state.epoch++;state.owner=null;state.saved=0;state.token=null;state.queue=[];state.busy=false;
+    remove('sessionStorage',sessionKey);remove('localStorage',sessionKey);window.AevoraVoyage.restore(null);ui();status(message);
+  }
+  function snapshot(points,resources,regions,skin){
+    if(!state.owner||points<=state.saved||points%100!==0||state.queue.some(q=>q.points===points))return;
+    state.queue.push({points,resources,regions,skin});ui();void flush();
+  }
+  async function flush(){
+    if(state.busy||!state.token||!state.queue.length)return;
+    state.busy=true;const epoch=state.epoch;ui();
+    try{
+      while(state.queue.length&&epoch===state.epoch){
+        const next=state.queue[0];
+        const r=await account('checkpoint',{token:state.token,...next});
+        if(epoch!==state.epoch)return;
+        if(!r.progress||!['saved','already_saved'].includes(r.status))throw new Error('No se pudo verificar el checkpoint.');
+        const serverPoints=Number(r.progress.voyage_points);
+        // A different device may have saved this milestone with a different inventory.
+        // Never overwrite it or append incompatible local resources.
+        const sameResources=Object.keys(next.resources).every(k=>Number(r.progress.resources?.[k])===Number(next.resources[k]));
+        if(r.status==='already_saved'&&(serverPoints!==next.points||!sameResources)){
+          state.saved=serverPoints;state.queue=[];window.AevoraVoyage.restore(r.progress);status('Se restauró el checkpoint más reciente del otro dispositivo.');break;
+        }
+        state.saved=serverPoints;state.queue.shift();status(`Checkpoint ${state.saved} guardado.`);notify(`✧ Checkpoint ${state.saved} guardado`);ui();
+      }
+    }catch(e){
+      if(epoch!==state.epoch)return;
+      if(e.status===401){clearSession('Sesión vencida. Vuelve a entrar para recuperar tu último checkpoint.');return;}
+      if(e.status===409&&e.data?.progress){state.saved=Number(e.data.progress.voyage_points);state.queue=[];window.AevoraVoyage.restore(e.data.progress);status('Se cargó el progreso confirmado del otro dispositivo.');}
+      else {status('Checkpoint pendiente: '+e.message+' Reintenta desde Mi universo.');notify('Checkpoint pendiente · vuelve a conectar para guardarlo.');}
+    }finally{if(epoch===state.epoch){state.busy=false;ui();}}
+  }
+  window.AevoraAccount={get owner(){return state.owner;},get saved(){return state.saved;},onCollect:snapshot,vote:number=>request('aevora-light',{number})};
+  $('av-login-form').addEventListener('submit',async e=>{
+    e.preventDefault();const btn=e.currentTarget.querySelector('button');if(btn.disabled)return;btn.disabled=true;status('Comprobando acceso…');
+    try{const remember=$('av-remember').checked;const data=await account('login',{email:$('av-login-email').value,key:$('av-login-key').value,remember});hydrate(data,data.token,remember);$('av-login-key').value='';}
+    catch(err){status(err.message);}finally{btn.disabled=false;}
+  });
+  $('av-owner-travel').onclick=()=>window.AevoraVoyage.start();
+  $('av-checkpoint-retry').onclick=flush;
+  $('av-logout').onclick=async()=>{
+    if((state.queue.length||window.AevoraVoyage.total()>state.saved)&&!confirm('Los puntos que aún no alcanzaron un checkpoint guardado se perderán. ¿Cerrar sesión?'))return;
+    const token=state.token;try{if(token)await account('logout',{token});clearSession('Sesión cerrada.');}catch(e){status('No se pudo cerrar la sesión en el servidor. '+e.message);}
+  };
+  window.addEventListener('online',flush);
+  window.addEventListener('beforeunload',e=>{if(state.owner&&state.queue.length){e.preventDefault();e.returnValue='';}});
+  async function restore(){
+    const remembered=read('localStorage',sessionKey),temporary=read('sessionStorage',sessionKey),stored=remembered||temporary;if(!stored?.token)return;
+    state.restoring=true;const btn=$('av-login-form').querySelector('button');btn.disabled=true;status('Restaurando sesión…');
+    try{hydrate(await account('session',{token:stored.token}),stored.token,!!remembered);}
+    catch(e){if(e.status===401)clearSession('Sesión vencida. Inicia sesión.');else status('No se pudo restaurar la sesión: '+e.message);}
+    finally{btn.disabled=false;state.restoring=false;}
+  }
+  function clearCheckout(){state.checkout=null;remove('sessionStorage',pendingKey);ui();}
+  function issued(result){
+    if(!result.access?.key){status('Compra confirmada. No se devolvió una llave; contacta a soporte con tu número de estrella.');notify('Compra confirmada · consulta soporte para recuperar acceso.');return;}
+    state.issued={email:result.access.email,key:result.access.key};
+    $('av-issued-email').textContent=state.issued.email;$('av-issued-key').textContent=state.issued.key;
+    $('av-login-email').value=state.issued.email;$('av-favs').classList.remove('open');$('detail-modal').classList.remove('open');$('av-purchase-key').classList.add('open');
+  }
+  window.AevoraCheckout={pending:()=>!!state.checkout,store:(id,token)=>{state.checkout={id,token};write('sessionStorage',pendingKey,state.checkout);ui();},token:id=>state.checkout?.id===id?state.checkout.token:null,cancel:clearCheckout,issued};
+  $('av-key-done').onclick=()=>{state.issued=null;$('av-issued-email').textContent='';$('av-issued-key').textContent='';$('av-purchase-key').classList.remove('open');clearCheckout();$('av-favs-open').click();status('Entra con los datos de tu nueva estrella.');};
+  $('av-copy-issued').onclick=async()=>{if(!state.issued)return;try{await navigator.clipboard.writeText(`${state.issued.email}\n${state.issued.key}`);notify('Datos copiados. Guárdalos en un lugar seguro.');}catch{notify('Copia los datos manualmente.');}};
+  $('av-recover-purchase').onclick=async()=>{
+    if(!state.checkout)return;const btn=$('av-recover-purchase');btn.disabled=true;status('Verificando compra pendiente…');
+    try{const r=await request('paypal-capture-order',{orderId:state.checkout.id,checkoutToken:state.checkout.token});if(!r.success||!r.star)throw new Error('La compra todavía no se confirmó.');createStarAfterPayPalPayment(r.star);issued(r);}
+    catch(e){status(e.message);if(e.status===402){if(confirm('El pago todavía no está confirmado. ¿Descartar la referencia local de esta compra? Hazlo solo si cancelaste el pago.'))clearCheckout();}}finally{btn.disabled=false;}
+  };
+  ui();void restore();
+})();
+
+</script>
 </body>
 </html>
